@@ -8,3 +8,4 @@
 - `2026-01-27T11:17:00Z` **test(utils)**: recheck pure frontend utility zero-dependency contract (#01)
 - `2026-01-27T13:29:00Z` **docs(resume)**: review CVE advisory markdown formatting and CVSS fields (#02)
 - `2026-01-27T15:41:00Z` **docs(hacker)**: check MatrixRain viewport column density bounds (#03)
+- `2026-02-05T11:20:00Z` **docs(ops)**: verify CORS origin list normalization and localhost fallback (#01)
