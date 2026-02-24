@@ -16,3 +16,4 @@
 - `2026-02-14T15:47:00Z` **docs(a11y)**: confirm reduced-motion fallback on boot and glitch transitions (#03)
 - `2026-02-14T17:59:00Z` **docs(server)**: verify honeypot recon path lockout telemetry fields (#04)
 - `2026-02-24T11:27:00Z` **test(utils)**: recheck pure frontend utility zero-dependency contract (#01)
+- `2026-02-24T13:22:00Z` **docs(resume)**: review CVE advisory markdown formatting and CVSS fields (#02)
