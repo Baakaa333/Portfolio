@@ -21,3 +21,4 @@
 - `2026-03-06T11:13:00Z` **docs(ops)**: verify CORS origin list normalization and localhost fallback (#01)
 - `2026-03-06T13:25:00Z` **chore(docs)**: verify dual-skin profile schema parity (#02)
 - `2026-03-06T15:37:00Z` **docs(terminal)**: review CLI command tokenizer flag edge cases (#03)
+- `2026-03-06T17:49:00Z` **docs(security)**: audit OpenPGP armored payload header validation (#04)
