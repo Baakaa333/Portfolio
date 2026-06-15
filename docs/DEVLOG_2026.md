@@ -54,3 +54,4 @@
 - `2026-06-10T11:12:00Z` **docs(security)**: audit OpenPGP armored payload header validation (#01)
 - `2026-06-10T13:24:00Z` **docs(globe)**: check Three.js spherical marker coordinate bounds (#02)
 - `2026-06-10T15:36:00Z` **docs(a11y)**: confirm reduced-motion fallback on boot and glitch transitions (#03)
+- `2026-06-15T11:15:00Z` **docs(server)**: verify honeypot recon path lockout telemetry fields (#01)
