@@ -72,3 +72,4 @@
 - `2026-07-03T11:13:00Z` **chore(docs)**: verify dual-skin profile schema parity (#01)
 - `2026-07-03T13:25:00Z` **docs(terminal)**: review CLI command tokenizer flag edge cases (#02)
 - `2026-07-03T15:37:00Z` **docs(security)**: audit OpenPGP armored payload header validation (#03)
+- `2026-07-07T11:16:00Z` **docs(globe)**: check Three.js spherical marker coordinate bounds (#01)
