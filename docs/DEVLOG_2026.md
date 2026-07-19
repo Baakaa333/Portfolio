@@ -83,3 +83,4 @@
 - `2026-07-15T15:46:00Z` **docs(terminal)**: review CLI command tokenizer flag edge cases (#03)
 - `2026-07-15T17:58:00Z` **docs(security)**: audit OpenPGP armored payload header validation (#04)
 - `2026-07-19T11:26:00Z` **docs(globe)**: check Three.js spherical marker coordinate bounds (#01)
+- `2026-07-19T13:38:00Z` **docs(a11y)**: confirm reduced-motion fallback on boot and glitch transitions (#02)
