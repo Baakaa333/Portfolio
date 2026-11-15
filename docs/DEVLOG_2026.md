@@ -180,3 +180,4 @@
 - `2026-11-11T13:30:00Z` **docs(hacker)**: check MatrixRain viewport column density bounds (#02)
 - `2026-11-15T11:20:00Z` **docs(ops)**: verify CORS origin list normalization and localhost fallback (#01)
 - `2026-11-15T13:32:00Z` **chore(docs)**: verify dual-skin profile schema parity (#02)
+- `2026-11-15T15:44:00Z` **docs(terminal)**: review CLI command tokenizer flag edge cases (#03)
