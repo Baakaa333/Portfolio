@@ -1,3 +1,4 @@
 # December 2026 Maintenance Log — Portfolio
 
 - `2026-12-19T00:20:00Z` **chore(docs)**: record scroll progress indicator edge-case review (#01)
+- `2026-12-19T05:00:19Z` **chore(docs)**: log tag frequency normalization note for case folding (#02)
