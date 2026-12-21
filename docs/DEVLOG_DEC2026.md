@@ -12,3 +12,4 @@
 - `2026-12-21T06:57:38Z` **chore(docs)**: log tag frequency normalization note for case folding (#03)
 - `2026-12-21T10:15:57Z` **chore(docs)**: document reduced-motion SSR fallback behavior (#04)
 - `2026-12-21T13:34:17Z` **chore(docs)**: note relative timestamp rounding thresholds (#05)
+- `2026-12-21T16:52:36Z` **chore(docs)**: record byte size unit scaling verification (#06)
