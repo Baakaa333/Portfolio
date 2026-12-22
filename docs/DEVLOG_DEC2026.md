@@ -21,3 +21,4 @@
 - `2026-12-22T05:31:17Z` **chore(docs)**: document reduced-motion SSR fallback behavior (#05)
 - `2026-12-22T06:52:36Z` **chore(docs)**: note relative timestamp rounding thresholds (#06)
 - `2026-12-22T08:12:55Z` **chore(docs)**: record byte size unit scaling verification (#07)
+- `2026-12-22T09:33:15Z` **chore(docs)**: note slugify NFKD accent stripping check (#08)
