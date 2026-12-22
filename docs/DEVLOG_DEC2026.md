@@ -16,3 +16,4 @@
 - `2026-12-21T20:11:55Z` **chore(docs)**: note slugify NFKD accent stripping check (#07)
 - `2026-12-22T00:10:00Z` **refactor(utils)**: verify pure-function contract across frontend utils (#01)
 - `2026-12-22T01:30:19Z` **test(utils)**: record smoke test pass for utility assertions (#02)
+- `2026-12-22T02:50:38Z` **chore(docs)**: record scroll progress indicator edge-case review (#03)
