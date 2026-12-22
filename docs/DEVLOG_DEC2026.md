@@ -18,3 +18,4 @@
 - `2026-12-22T01:30:19Z` **test(utils)**: record smoke test pass for utility assertions (#02)
 - `2026-12-22T02:50:38Z` **chore(docs)**: record scroll progress indicator edge-case review (#03)
 - `2026-12-22T04:11:57Z` **chore(docs)**: log tag frequency normalization note for case folding (#04)
+- `2026-12-22T05:31:17Z` **chore(docs)**: document reduced-motion SSR fallback behavior (#05)
