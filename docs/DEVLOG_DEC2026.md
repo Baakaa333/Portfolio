@@ -19,3 +19,4 @@
 - `2026-12-22T02:50:38Z` **chore(docs)**: record scroll progress indicator edge-case review (#03)
 - `2026-12-22T04:11:57Z` **chore(docs)**: log tag frequency normalization note for case folding (#04)
 - `2026-12-22T05:31:17Z` **chore(docs)**: document reduced-motion SSR fallback behavior (#05)
+- `2026-12-22T06:52:36Z` **chore(docs)**: note relative timestamp rounding thresholds (#06)
