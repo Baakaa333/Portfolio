@@ -34,3 +34,4 @@
 - `2026-12-24T17:05:00Z` **chore(docs)**: note clamp boundary behavior for negative ranges (ext #3)
 - `2026-12-24T20:41:00Z` **chore(docs)**: document lerp unit-interval guard check (ext #4)
 - `2026-12-23T00:30:00Z` **chore(docs)**: record queryParams serialization edge-case review (batch #01)
+- `2026-12-23T03:47:23Z` **chore(docs)**: log clipboard copy fallback verification note (batch #02)
