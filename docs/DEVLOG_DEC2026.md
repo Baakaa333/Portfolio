@@ -27,3 +27,4 @@
 - `2026-12-22T13:34:13Z` **chore(docs)**: record scroll progress indicator edge-case review (#11)
 - `2026-12-23T08:15:00Z` **chore(docs)**: record queryParams empty-value omission review (ext #1)
 - `2026-12-23T10:42:00Z` **chore(docs)**: log clipboard fallback safety check (ext #2)
+- `2026-12-23T16:28:00Z` **chore(docs)**: note clamp boundary behavior for negative ranges (ext #3)
