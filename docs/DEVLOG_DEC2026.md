@@ -42,3 +42,4 @@
 - `2026-12-23T20:12:20Z` **chore(docs)**: record queryParams serialization edge-case review (batch #07)
 - `2026-12-24T00:30:00Z` **chore(docs)**: log clipboard copy fallback verification note (batch #01)
 - `2026-12-24T03:47:23Z` **chore(docs)**: note math clamp negative-range guard check (batch #02)
+- `2026-12-24T07:04:46Z` **chore(docs)**: document lerp endpoint accuracy review (batch #03)
