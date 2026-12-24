@@ -29,3 +29,4 @@
 - `2026-12-23T10:42:00Z` **chore(docs)**: log clipboard fallback safety check (ext #2)
 - `2026-12-23T16:28:00Z` **chore(docs)**: note clamp boundary behavior for negative ranges (ext #3)
 - `2026-12-23T19:54:00Z` **chore(docs)**: document lerp unit-interval guard check (ext #4)
+- `2026-12-24T09:12:00Z` **chore(docs)**: record queryParams empty-value omission review (ext #1)
