@@ -57,3 +57,4 @@
 - `2026-12-25T07:23:43Z` **chore(docs)**: document lerp endpoint accuracy review (batch #08)
 - `2026-12-25T08:24:07Z` **test(frontend)**: record Dec utility smoke check confirmation (batch #09)
 - `2026-12-25T09:25:30Z` **docs(a11y)**: note focus handling review checkpoint (batch #10)
+- `2026-12-25T10:26:53Z` **chore(docs)**: record queryParams serialization edge-case review (batch #11)
