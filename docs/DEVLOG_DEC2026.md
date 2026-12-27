@@ -71,3 +71,4 @@
 - `2026-12-26T22:37:00Z` **chore(docs)**: note tagFrequency sort stability review (more #05)
 - `2026-12-27T09:45:00Z` **chore(docs)**: record estimateReadingMinutes empty-input floor check (#02)
 - `2026-12-27T10:40:00Z` **chore(docs)**: note OpenPGP armor header/footer boundary check (#03)
+- `2026-12-27T11:35:00Z` **chore(docs)**: log CLI tokenizer quoted-argument parsing review (#04)
