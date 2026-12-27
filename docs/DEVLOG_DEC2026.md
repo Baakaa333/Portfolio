@@ -69,3 +69,4 @@
 - `2026-12-26T12:23:00Z` **chore(docs)**: log relativeTime threshold recheck (more #03)
 - `2026-12-26T17:02:00Z` **chore(docs)**: record reducedMotion SSR guard recheck (more #04)
 - `2026-12-26T22:37:00Z` **chore(docs)**: note tagFrequency sort stability review (more #05)
+- `2026-12-27T09:45:00Z` **chore(docs)**: record estimateReadingMinutes empty-input floor check (#02)
