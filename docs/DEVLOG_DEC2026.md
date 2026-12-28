@@ -85,3 +85,4 @@
 - `2026-12-28T12:20:00Z` **chore(docs)**: record themeStorage localStorage exception guard check (#07)
 - `2026-12-28T12:55:00Z` **chore(docs)**: log ASCII table column padding alignment review (#08)
 - `2026-12-28T13:30:00Z` **chore(docs)**: note FastAPI 64KB Content-Length ceiling check (#09)
+- `2026-12-28T14:05:00Z` **chore(docs)**: record CVE dossier CVSS clamp boundary review (#10)
