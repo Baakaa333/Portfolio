@@ -81,3 +81,4 @@
 - `2026-12-28T10:00:00Z` **chore(docs)**: record hexToRgba invalid-hex fallback check (#03)
 - `2026-12-28T10:35:00Z` **chore(docs)**: note useKeySequence input/textarea focus guard review (#04)
 - `2026-12-28T11:10:00Z` **chore(docs)**: log GlitchOverlay reduced-motion zero-duration check (#05)
+- `2026-12-28T11:45:00Z` **chore(docs)**: note socialLinks https-only protocol filter review (#06)
