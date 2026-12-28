@@ -79,3 +79,4 @@
 - `2026-12-27T16:50:00Z` **chore(docs)**: record weak ETag sorted-key determinism review (#09)
 - `2026-12-27T17:55:00Z` **docs(frontend)**: log Dec 27 frontend utility audit checkpoint (#10)
 - `2026-12-28T10:00:00Z` **chore(docs)**: record hexToRgba invalid-hex fallback check (#03)
+- `2026-12-28T10:35:00Z` **chore(docs)**: note useKeySequence input/textarea focus guard review (#04)
