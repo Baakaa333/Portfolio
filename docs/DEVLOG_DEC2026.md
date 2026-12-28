@@ -82,3 +82,4 @@
 - `2026-12-28T10:35:00Z` **chore(docs)**: note useKeySequence input/textarea focus guard review (#04)
 - `2026-12-28T11:10:00Z` **chore(docs)**: log GlitchOverlay reduced-motion zero-duration check (#05)
 - `2026-12-28T11:45:00Z` **chore(docs)**: note socialLinks https-only protocol filter review (#06)
+- `2026-12-28T12:20:00Z` **chore(docs)**: record themeStorage localStorage exception guard check (#07)
