@@ -19,7 +19,7 @@ const PAGES = [
   { id: 'skills', label: 'Skills & Career', banner: 'Skills & Career', section: 'Section B' },
   { id: 'labs', label: 'Security Labs', banner: 'Security Labs', section: 'Section C' },
   { id: 'code-press', label: 'Code Press', banner: 'Code Press', section: 'Section D' },
-  { id: 'contact', label: 'Contact & CVE', banner: 'Letters & Advisory', section: 'Section E' },
+  { id: 'contact', label: 'Contact & CV', banner: 'Letters & Advisory', section: 'Section E' },
 ]
 
 const SINGLE_TURN_MS = 680
@@ -143,7 +143,7 @@ export default function CleanLayout({ typedSoFar = '' }) {
                   onClick={() => goToPage(5)}
                   className="press-btn"
                 >
-                  Contact &amp; CVE
+                  Contact &amp; CV
                 </button>
                 <a
                   href={profile.meta.github}
