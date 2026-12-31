@@ -238,10 +238,11 @@ body.clean-mode ::selection {
   margin: 0 auto;
   perspective: 2200px;
   perspective-origin: 50% 30%;
+  --turn-ms: 680ms;
 }
 
 .paper-sheet-under.turning-in {
-  animation: paperReveal 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: paperReveal var(--turn-ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .paper-sheet-turn {
@@ -267,7 +268,7 @@ body.clean-mode ::selection {
 
 .paper-sheet-turn.forward {
   transform-origin: left center;
-  animation: turnForward 680ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+  animation: turnForward var(--turn-ms) cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
 }
 
 .paper-sheet-turn.forward::after {
@@ -278,13 +279,13 @@ body.clean-mode ::selection {
     rgba(255, 248, 232, 0.36) 66%,
     rgba(42, 36, 32, 0.3) 100%
   );
-  animation: shadeTurn 680ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+  animation: shadeTurn var(--turn-ms) cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
 }
 
 /* Backward: turn the same physical sheet back from the left spine onto the right */
 .paper-sheet-turn.backward {
   transform-origin: left center;
-  animation: turnBackFromLeft 680ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+  animation: turnBackFromLeft var(--turn-ms) cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
 }
 
 .paper-sheet-turn.backward::after {
@@ -295,7 +296,7 @@ body.clean-mode ::selection {
     rgba(255, 248, 232, 0.36) 66%,
     rgba(42, 36, 32, 0.3) 100%
   );
-  animation: shadeTurnBack 680ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+  animation: shadeTurnBack var(--turn-ms) cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
 }
 
 .paper-leaf-body {
