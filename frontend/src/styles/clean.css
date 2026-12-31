@@ -554,9 +554,9 @@ body.clean-mode ::selection {
 
 .wanted-sub {
   font-family: var(--font-banner);
-  font-size: 1.28rem;
+  font-size: 1.02rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   line-height: 1.1;
   color: rgba(34, 20, 9, 0.94);
   margin: 0.05rem 0 0.18rem;
@@ -592,10 +592,12 @@ body.clean-mode ::selection {
   font-variant-numeric: tabular-nums;
 }
 
-.wanted-belly {
-  width: 24px;
-  height: 28px;
-  color: rgba(34, 20, 9, 0.94);
+.wanted-btc {
+  font-family: var(--font-masthead);
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent-red);
   flex-shrink: 0;
 }
 

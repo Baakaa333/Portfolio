@@ -201,17 +201,14 @@ export default function CleanLayout({ typedSoFar = '' }) {
                     </svg>
 
                     <div className="wanted-sub">
-                      <span>DEAD</span>
+                      <span>ONLINE</span>
                       <span>OR</span>
-                      <span>ALIVE</span>
+                      <span>OFFLINE</span>
                     </div>
                     <h3 className="wanted-name">{profile.meta.alias}</h3>
                     <div className="wanted-bounty">
-                      <svg className="wanted-belly" viewBox="0 0 32 38" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
-                        <path d="M10 3v32M18 3v32" />
-                        <path d="M6 10h14c5 0 6 8 0 9H8c7 0 9 10 1 11H5" />
-                      </svg>
-                      <span>300.000.000-</span>
+                      <span className="wanted-btc" aria-hidden="true">₿</span>
+                      <span>0.1337</span>
                     </div>
                   </div>
 
