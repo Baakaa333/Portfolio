@@ -1,23 +1,25 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import axios from 'axios'
 import { PROFILE as LOCAL_PROFILE } from '../../data/profile'
+import frontpageHero from '../../assets/frontpage-hero.jpg'
 import ContactForm from './ContactForm'
 import CVEDownload from './CVEDownload'
 
-const TODAY_LABEL = new Date().toLocaleDateString('en-US', {
-  weekday: 'long',
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-})
+const TODAY_LABEL = new Date()
+  .toLocaleDateString('en-GB', {
+    day: '2-digit',
+    month: 'long',
+    year: 'numeric',
+  })
+  .toUpperCase()
 
 const PAGES = [
-  { id: 'front-page', label: 'Front Page', section: 'Page 1 · Lead Story' },
-  { id: 'projects', label: 'Projects', section: 'Page 2 · Section A' },
-  { id: 'skills', label: 'Skills & Career', section: 'Page 3 · Section B' },
-  { id: 'labs', label: 'Security Labs', section: 'Page 4 · Section C' },
-  { id: 'code-press', label: 'Code Press', section: 'Page 5 · Section D' },
-  { id: 'contact', label: 'Contact & CVE', section: 'Page 6 · Section E' },
+  { id: 'front-page', label: 'Front Page', banner: 'Breaking News', section: 'Vol. 4, No. 12' },
+  { id: 'projects', label: 'Projects', banner: 'Project Dispatches', section: 'Section A' },
+  { id: 'skills', label: 'Skills & Career', banner: 'Skills & Career', section: 'Section B' },
+  { id: 'labs', label: 'Security Labs', banner: 'Security Labs', section: 'Section C' },
+  { id: 'code-press', label: 'Code Press', banner: 'Code Press', section: 'Section D' },
+  { id: 'contact', label: 'Contact & CVE', banner: 'Letters & Advisory', section: 'Section E' },
 ]
 
 const TURN_MS = 680
@@ -87,7 +89,6 @@ export default function CleanLayout({ typedSoFar = '' }) {
 
   useEffect(() => () => clearTimeout(turnTimerRef.current), [])
 
-  // Keyboard navigation: Left/Right arrows turn pages
   useEffect(() => {
     const onKey = (e) => {
       const tag = document.activeElement?.tagName
@@ -117,25 +118,15 @@ export default function CleanLayout({ typedSoFar = '' }) {
     switch (PAGES[idx].id) {
       case 'front-page':
         return (
-          <section className="paper-lead-grid">
-            <article className="paper-lead-main">
-              <span className="paper-tag">Lead Story · Special Edition</span>
-              <h2 className="paper-lead-headline">
-                {profile.meta.name} Builds Cross-Platform Systems &amp; Audits Fragile Networks
+          <section className="paper-front-grid">
+            <div className="paper-front-left">
+              <h2 className="paper-story-title">
+                {profile.meta.name}: Flutter Engineering &amp; Network Defense
               </h2>
-              <p className="paper-lead-deck">
-                {profile.meta.title} operating out of Itahari, shipping mobile marketplaces and
-                hardening campus-scale infrastructure.
-              </p>
-              <div className="paper-byline">
-                <span>By Staff Correspondent ({profile.meta.alias})</span>
-                <span>Dateline: Itahari, Nepal</span>
-                <span>Stack: MongoDB · Express · React · Node</span>
-              </div>
               <p className="paper-lead-body paper-dropcap">{profile.about}</p>
-              <p className="paper-lead-body" style={{ fontSize: '0.96rem', marginBottom: '1.25rem' }}>
-                {profile.aboutSystem}
-              </p>
+              <div className="paper-quote-box">
+                &ldquo;{profile.meta.tagline}&rdquo;
+              </div>
               <div className="paper-actions">
                 <button
                   type="button"
@@ -149,7 +140,7 @@ export default function CleanLayout({ typedSoFar = '' }) {
                   onClick={() => goToPage(5)}
                   className="press-btn"
                 >
-                  Send Encrypted Letter
+                  Contact &amp; CVE
                 </button>
                 <a
                   href={profile.meta.github}
@@ -157,50 +148,51 @@ export default function CleanLayout({ typedSoFar = '' }) {
                   rel="noopener noreferrer"
                   className="press-btn"
                 >
-                  GitHub Archive
+                  GitHub
                 </a>
               </div>
-            </article>
+            </div>
 
-            <aside className="paper-sidebar" aria-label="Desk briefs">
-              <div className="paper-brief">
-                <span className="paper-tag">Edition Facts</span>
-                <table className="paper-fact-table">
-                  <tbody>
-                    <tr>
-                      <th>Alias</th>
-                      <td>{profile.meta.alias}</td>
-                    </tr>
-                    <tr>
-                      <th>Location</th>
-                      <td>{profile.meta.location}</td>
-                    </tr>
-                    <tr>
-                      <th>Experience</th>
-                      <td>{profile.meta.yearsExperience}+ years</td>
-                    </tr>
-                    <tr>
-                      <th>Architecture</th>
-                      <td>MERN Stack</td>
-                    </tr>
-                    <tr>
-                      <th>Secret Shell</th>
-                      <td>
-                        Type <code>sudo su</code>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
+            <div className="paper-front-right">
+              <div className="wanted-poster-wrap">
+                <figure className="wanted-poster" style={{ margin: 0 }}>
+                  <div className="wanted-heading">WANTED</div>
+                  <div className="wanted-photo-box">
+                    <img
+                      src={frontpageHero}
+                      alt={`${profile.meta.name} (${profile.meta.alias}) bounty poster`}
+                    />
+                  </div>
+                  <div className="wanted-sub">DEAD OR ALIVE</div>
+                  <div className="wanted-name-row">
+                    <span className="wanted-ornament" aria-hidden="true">❧</span>
+                    <h3 className="wanted-name">{profile.meta.alias}</h3>
+                    <span className="wanted-ornament" aria-hidden="true">☙</span>
+                  </div>
+                  <div className="wanted-bounty">
+                    <span className="wanted-bounty-sym" aria-hidden="true">฿</span>
+                    300,000,000-
+                  </div>
+                  <div className="wanted-footer">
+                    <div className="wanted-fineprint">
+                      This developer is wanted for shipping cross-platform systems and hardening fragile networks.
+                    </div>
+                    <div className="wanted-stamp">MERN</div>
+                  </div>
+                </figure>
               </div>
-
-              {(profile.roles || []).map((role) => (
-                <div className="paper-brief" key={role.id}>
-                  <span className="paper-tag">Desk Brief</span>
-                  <h3 className="paper-brief-title">{role.title}</h3>
-                  <p>{role.description}</p>
-                </div>
-              ))}
-            </aside>
+              <div className="paper-front-facts" style={{ width: '100%' }}>
+                {(profile.roles || []).map((role, rIdx) => (
+                  <div
+                    className={`paper-brief-mini ${rIdx === 1 ? 'red' : ''}`}
+                    key={role.id}
+                  >
+                    <h3>{role.title}</h3>
+                    <p>{role.tagline}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </section>
         )
 
@@ -210,7 +202,7 @@ export default function CleanLayout({ typedSoFar = '' }) {
             <div className="paper-section-head">
               <h2 className="paper-section-title">Featured Project Dispatches</h2>
               <span className="paper-section-meta">
-                Section A · {profile.projects.length} Filed Reports
+                {profile.projects.length} Filed Reports
               </span>
             </div>
             <div className="paper-articles-grid">
@@ -254,7 +246,7 @@ export default function CleanLayout({ typedSoFar = '' }) {
           <section>
             <div className="paper-section-head">
               <h2 className="paper-section-title">Capability Ledger &amp; Career Chronicle</h2>
-              <span className="paper-section-meta">Section B · Verified Index</span>
+              <span className="paper-section-meta">Verified Index</span>
             </div>
             <div className="paper-two-col paper-two-col-ruled">
               <div>
@@ -287,7 +279,7 @@ export default function CleanLayout({ typedSoFar = '' }) {
                   </div>
                 ))}
 
-                <h3 className="paper-subhead" style={{ marginTop: '1.75rem' }}>
+                <h3 className="paper-subhead" style={{ marginTop: '1.6rem' }}>
                   Education Record
                 </h3>
                 {profile.education.map((edu) => (
@@ -312,7 +304,7 @@ export default function CleanLayout({ typedSoFar = '' }) {
           <section>
             <div className="paper-section-head">
               <h2 className="paper-section-title">Security Lab Dispatches</h2>
-              <span className="paper-section-meta">Section C · Research &amp; CTF Archive</span>
+              <span className="paper-section-meta">Research &amp; CTF Archive</span>
             </div>
             <div className="paper-labs-grid">
               {(profile.labs || []).map((lab) => (
@@ -340,7 +332,7 @@ export default function CleanLayout({ typedSoFar = '' }) {
           <section>
             <div className="paper-section-head">
               <h2 className="paper-section-title">Code Press Clippings</h2>
-              <span className="paper-section-meta">Section D · Selected Excerpts</span>
+              <span className="paper-section-meta">Selected Excerpts</span>
             </div>
             {activeSnippet && (
               <>
@@ -370,8 +362,8 @@ export default function CleanLayout({ typedSoFar = '' }) {
                       type="button"
                       className="press-btn"
                       style={{
-                        color: '#f3ede0',
-                        borderColor: 'rgba(243,237,224,0.35)',
+                        color: '#f2e8d4',
+                        borderColor: 'rgba(242,232,212,0.38)',
                         minHeight: 32,
                         padding: '0.25rem 0.7rem',
                       }}
@@ -394,21 +386,21 @@ export default function CleanLayout({ typedSoFar = '' }) {
           <section>
             <div className="paper-section-head">
               <h2 className="paper-section-title">Letters to the Editor &amp; Bulletin</h2>
-              <span className="paper-section-meta">Section E · Encrypted Correspondence</span>
+              <span className="paper-section-meta">Encrypted Correspondence</span>
             </div>
             <div className="paper-two-col">
               <div>
-                <p style={{ margin: '0 0 1.25rem', fontSize: '0.96rem', color: 'var(--ink-soft)' }}>
+                <p style={{ margin: '0 0 1.2rem', fontSize: '0.96rem', color: 'var(--ink-soft)' }}>
                   Messages are PGP-encrypted in your browser before being filed through the Express
                   &amp; MongoDB API.
                 </p>
                 <ContactForm />
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
                 <CVEDownload />
-                <div className="paper-advisory-box" style={{ padding: '1.25rem 1.5rem' }}>
-                  <div className="paper-subhead" style={{ marginBottom: '0.5rem' }}>
+                <div className="paper-advisory-box" style={{ padding: '1.15rem 1.35rem' }}>
+                  <div className="paper-subhead" style={{ marginBottom: '0.45rem' }}>
                     Direct Wire Channels
                   </div>
                   <table className="paper-fact-table">
@@ -466,36 +458,48 @@ export default function CleanLayout({ typedSoFar = '' }) {
   return (
     <div className="paper-page">
       <div className="paper-sheet">
-        {/* Top utility bar */}
+        {/* Subtle live status bar */}
         <div className="paper-utility">
           <div className="paper-utility-group">
-            <span>{TODAY_LABEL}</span>
             <span>{profile.meta.location}</span>
           </div>
           <div className="paper-utility-group">
             <span>
               <span className={`paper-status-dot ${apiOnline ? '' : 'offline'}`} />
-              {apiOnline ? 'MERN Press Live' : 'Static Edition (API offline)'}
+              {apiOnline ? 'MERN Press Live' : 'Static Edition'}
             </span>
-            <span>{PAGES[pageIdx].section}</span>
             {typedSoFar && <span className="paper-sudo-echo">&gt; {typedSoFar}_</span>}
           </div>
         </div>
 
-        {/* Masthead */}
+        <hr className="paper-double-rule" />
+
+        {/* Condensed bold masthead */}
         <header className="paper-masthead">
-          <div className="paper-masthead-kicker">
-            Independent Engineering &amp; Security Dispatch · Est. 2023
-          </div>
-          <h1
-            className="paper-masthead-title"
-            style={{ cursor: 'pointer' }}
-            onClick={() => goToPage(0)}
-          >
-            The Baakaa Chronicle
+          <h1 className="paper-masthead-title" onClick={() => goToPage(0)}>
+            THE <span>BAAKAA</span>
           </h1>
-          <p className="paper-masthead-sub">{profile.meta.tagline}</p>
         </header>
+
+        <hr className="paper-double-rule" />
+
+        {/* Classic starburst dateline */}
+        <div className="paper-dateline">
+          <span>{PAGES[pageIdx].section}</span>
+          <span className="paper-star" aria-hidden="true">✳</span>
+          <span>GITHUB.COM/BAAKAA333</span>
+          <span className="paper-star" aria-hidden="true">✳</span>
+          <span>{TODAY_LABEL}</span>
+        </div>
+
+        <hr className="paper-double-rule" />
+
+        {/* Wide serif section banner */}
+        <div className="paper-banner">
+          <h2 className="paper-banner-text">{PAGES[pageIdx].banner}</h2>
+        </div>
+
+        <hr className="paper-double-rule" />
 
         {/* Page navigation strip */}
         <nav className="paper-nav" aria-label="Edition pages">
@@ -532,6 +536,8 @@ export default function CleanLayout({ typedSoFar = '' }) {
           )}
         </main>
 
+        <hr className="paper-double-rule" />
+
         {/* Previous / Next Page Turner */}
         <div className="paper-pager" aria-label="Turn pages">
           <button
@@ -555,10 +561,12 @@ export default function CleanLayout({ typedSoFar = '' }) {
           </button>
         </div>
 
+        <hr className="paper-double-rule" />
+
         {/* Colophon */}
         <footer className="paper-colophon">
           <div>
-            &copy; 2026 The Baakaa Chronicle · {profile.meta.name} · Built on the MERN stack.
+            &copy; 2026 The Baakaa · {profile.meta.name} · MERN Edition.
           </div>
           <div className="paper-colophon-links">
             <a href={profile.meta.github} target="_blank" rel="noopener noreferrer">
@@ -569,7 +577,7 @@ export default function CleanLayout({ typedSoFar = '' }) {
             </a>
             <a href={`mailto:${profile.meta.email}`}>Email</a>
           </div>
-          <div>Hint: arrow keys turn pages · type <code>sudo su</code></div>
+          <div>Arrow keys turn pages · type <code>sudo su</code></div>
         </footer>
       </div>
     </div>
