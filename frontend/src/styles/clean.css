@@ -491,7 +491,7 @@ body.clean-mode ::selection {
   line-height: 0.86;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: rgba(34, 20, 9, 0.94);
+  color: var(--accent-red);
   transform: scaleX(0.96) scaleY(1.08);
   transform-origin: center top;
   text-shadow: 0 1px 0 rgba(255, 236, 194, 0.35), 1px 2px 2px rgba(42, 24, 8, 0.2);
