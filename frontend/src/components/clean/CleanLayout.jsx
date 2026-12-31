@@ -217,11 +217,9 @@ export default function CleanLayout({ typedSoFar = '' }) {
 
                   <div className="wanted-footer">
                     <div className="wanted-fineprint">
-                      KONO SAKUHIN WA FICTION DETHUNODE JITSUZAISURU JINBUTSU DANTAI SONOTA
-                      NO SOSHIKI TO DOITSU NO MEISHOU GA GEKICHUU NI TOUJYOU SHITATOSHITEMO
-                      JITSUZAI NA MONOTOHA ISSAI MUKANKEIDETH.
+                      This developer is wanted for shipping cross-platform systems and hardening fragile networks.
                     </div>
-                    <div className="wanted-stamp">MARINE</div>
+                    <div className="wanted-stamp">MERN</div>
                   </div>
                 </figure>
               </div>
