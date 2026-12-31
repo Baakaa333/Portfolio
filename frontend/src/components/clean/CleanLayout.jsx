@@ -13,7 +13,7 @@ const TODAY_LABEL = new Date()
   .toUpperCase()
 
 const PAGES = [
-  { id: 'front-page', label: 'Front Page', banner: 'Breaking News', section: 'Vol. 4, No. 12' },
+  { id: 'front-page', label: 'Front Page', banner: 'Action Granted', section: '' },
   { id: 'projects', label: 'Projects', banner: 'Project Dispatches', section: 'Section A' },
   { id: 'skills', label: 'Skills & Career', banner: 'Skills & Career', section: 'Section B' },
   { id: 'labs', label: 'Security Labs', banner: 'Security Labs', section: 'Section C' },
@@ -538,8 +538,12 @@ export default function CleanLayout({ typedSoFar = '' }) {
 
         {/* Classic starburst dateline */}
         <div className="paper-dateline">
-          <span>{PAGES[idx].section}</span>
-          <span className="paper-star" aria-hidden="true">✳</span>
+          {PAGES[idx].section && (
+            <>
+              <span>{PAGES[idx].section}</span>
+              <span className="paper-star" aria-hidden="true">✳</span>
+            </>
+          )}
           <span>EDITION: LOCALHOST</span>
           <span className="paper-star" aria-hidden="true">✳</span>
           <span>STATUS: {apiOnline ? '200 OK' : 'OFFLINE'}</span>
