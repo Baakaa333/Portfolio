@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import axios from 'axios'
 import { PROFILE as LOCAL_PROFILE } from '../../data/profile'
+import githubAvatar from '../../assets/github-avatar.png'
 import ContactForm from './ContactForm'
 import CVEDownload from './CVEDownload'
 
@@ -160,10 +161,12 @@ export default function CleanLayout({ typedSoFar = '' }) {
                 <figure className="wanted-poster" style={{ margin: 0 }}>
                   <div className="wanted-heading">WANTED</div>
 
-                  <div className="wanted-photo-box" aria-label="Photo placeholder slot">
+                  <div className="wanted-photo-box">
                     <span className="wanted-ink-stamp" aria-hidden="true">VERIFIED</span>
-                    <span className="wanted-photo-slot-label">Your Photo Here</span>
-                    <span className="wanted-photo-slot-sub">Paste image into this frame</span>
+                    <img
+                      src={githubAvatar}
+                      alt={`${profile.meta.name} (${profile.meta.alias})`}
+                    />
                   </div>
 
                   <div className="wanted-lower">
