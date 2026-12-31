@@ -452,12 +452,16 @@ export default function CleanLayout({ typedSoFar = '' }) {
     }
   }
 
-  const prevPage = pageIdx > 0 ? PAGES[pageIdx - 1] : null
-  const nextPage = pageIdx < PAGES.length - 1 ? PAGES[pageIdx + 1] : null
+  const renderSheet = (idx, extraClass = '', isGhost = false) => {
+    const prev = idx > 0 ? PAGES[idx - 1] : null
+    const next = idx < PAGES.length - 1 ? PAGES[idx + 1] : null
 
-  return (
-    <div className="paper-page">
-      <div className="paper-sheet">
+    return (
+      <div
+        key={isGhost ? `turn-${turnState?.key}` : `under-${idx}`}
+        className={`paper-sheet ${extraClass}`}
+        aria-hidden={isGhost || undefined}
+      >
         {/* Subtle live status bar */}
         <div className="paper-utility">
           <div className="paper-utility-group">
@@ -468,7 +472,7 @@ export default function CleanLayout({ typedSoFar = '' }) {
               <span className={`paper-status-dot ${apiOnline ? '' : 'offline'}`} />
               {apiOnline ? 'MERN Press Live' : 'Static Edition'}
             </span>
-            {typedSoFar && <span className="paper-sudo-echo">&gt; {typedSoFar}_</span>}
+            {!isGhost && typedSoFar && <span className="paper-sudo-echo">&gt; {typedSoFar}_</span>}
           </div>
         </div>
 
@@ -476,7 +480,7 @@ export default function CleanLayout({ typedSoFar = '' }) {
 
         {/* Condensed bold masthead */}
         <header className="paper-masthead">
-          <h1 className="paper-masthead-title" onClick={() => goToPage(0)}>
+          <h1 className="paper-masthead-title" onClick={() => !isGhost && goToPage(0)}>
             THE <span>BAAKAA</span>
           </h1>
         </header>
@@ -485,7 +489,7 @@ export default function CleanLayout({ typedSoFar = '' }) {
 
         {/* Classic starburst dateline */}
         <div className="paper-dateline">
-          <span>{PAGES[pageIdx].section}</span>
+          <span>{PAGES[idx].section}</span>
           <span className="paper-star" aria-hidden="true">✳</span>
           <span>GITHUB.COM/BAAKAA333</span>
           <span className="paper-star" aria-hidden="true">✳</span>
@@ -496,68 +500,54 @@ export default function CleanLayout({ typedSoFar = '' }) {
 
         {/* Wide serif section banner */}
         <div className="paper-banner">
-          <h2 className="paper-banner-text">{PAGES[pageIdx].banner}</h2>
+          <h2 className="paper-banner-text">{PAGES[idx].banner}</h2>
         </div>
 
         <hr className="paper-double-rule" />
 
         {/* Page navigation strip */}
-        <nav className="paper-nav" aria-label="Edition pages">
-          {PAGES.map((p, idx) => (
+        <nav className="paper-nav" aria-label={isGhost ? undefined : 'Edition pages'}>
+          {PAGES.map((p, i) => (
             <button
               key={p.id}
               type="button"
-              className={idx === pageIdx ? 'active' : ''}
-              aria-current={idx === pageIdx ? 'page' : undefined}
-              onClick={() => goToPage(idx)}
+              tabIndex={isGhost ? -1 : undefined}
+              className={i === idx ? 'active' : ''}
+              aria-current={!isGhost && i === idx ? 'page' : undefined}
+              onClick={() => !isGhost && goToPage(i)}
             >
               {p.label}
             </button>
           ))}
         </nav>
 
-        {/* 3D Book Page-Turn Stage */}
-        <main className="paper-book-stage">
-          <div
-            key={`under-${pageIdx}`}
-            className={`paper-leaf paper-leaf-under ${turnState ? 'turning-in' : ''}`}
-          >
-            {renderPageContent(pageIdx)}
-          </div>
-
-          {turnState && (
-            <div
-              key={`turn-${turnState.key}`}
-              className={`paper-leaf paper-leaf-turn ${turnState.direction}`}
-              aria-hidden="true"
-            >
-              {renderPageContent(turnState.fromIdx)}
-            </div>
-          )}
-        </main>
+        {/* Page body */}
+        <main className="paper-leaf-body">{renderPageContent(idx)}</main>
 
         <hr className="paper-double-rule" />
 
         {/* Previous / Next Page Turner */}
-        <div className="paper-pager" aria-label="Turn pages">
+        <div className="paper-pager" aria-label={isGhost ? undefined : 'Turn pages'}>
           <button
             type="button"
+            tabIndex={isGhost ? -1 : undefined}
             className="paper-pager-btn paper-pager-left"
-            disabled={!prevPage}
-            onClick={() => goToPage(pageIdx - 1)}
+            disabled={!prev}
+            onClick={() => !isGhost && goToPage(idx - 1)}
           >
-            ← {prevPage ? prevPage.label : 'Start'}
+            ← {prev ? prev.label : 'Start'}
           </button>
           <span className="paper-pager-folio">
-            Page {pageIdx + 1} of {PAGES.length}
+            Page {idx + 1} of {PAGES.length}
           </span>
           <button
             type="button"
+            tabIndex={isGhost ? -1 : undefined}
             className="paper-pager-btn paper-pager-right"
-            disabled={!nextPage}
-            onClick={() => goToPage(pageIdx + 1)}
+            disabled={!next}
+            onClick={() => !isGhost && goToPage(idx + 1)}
           >
-            {nextPage ? nextPage.label : 'End'} →
+            {next ? next.label : 'End'} →
           </button>
         </div>
 
@@ -569,16 +559,35 @@ export default function CleanLayout({ typedSoFar = '' }) {
             &copy; 2026 The Baakaa · {profile.meta.name} · MERN Edition.
           </div>
           <div className="paper-colophon-links">
-            <a href={profile.meta.github} target="_blank" rel="noopener noreferrer">
+            <a href={profile.meta.github} target="_blank" rel="noopener noreferrer" tabIndex={isGhost ? -1 : undefined}>
               GitHub
             </a>
-            <a href={profile.meta.instagram} target="_blank" rel="noopener noreferrer">
+            <a href={profile.meta.instagram} target="_blank" rel="noopener noreferrer" tabIndex={isGhost ? -1 : undefined}>
               Instagram
             </a>
-            <a href={`mailto:${profile.meta.email}`}>Email</a>
+            <a href={`mailto:${profile.meta.email}`} tabIndex={isGhost ? -1 : undefined}>
+              Email
+            </a>
           </div>
           <div>Arrow keys turn pages · type <code>sudo su</code></div>
         </footer>
+      </div>
+    )
+  }
+
+  return (
+    <div className="paper-page">
+      <div className="paper-book-stage">
+        {renderSheet(
+          pageIdx,
+          `paper-sheet-under ${turnState ? 'turning-in' : ''}`,
+          false
+        )}
+        {turnState && renderSheet(
+          turnState.fromIdx,
+          `paper-sheet-turn ${turnState.direction}`,
+          true
+        )}
       </div>
     </div>
   )

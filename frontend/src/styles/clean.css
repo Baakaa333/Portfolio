@@ -231,78 +231,75 @@ body.clean-mode ::selection {
   font-weight: 600;
 }
 
-/* ── Real-life 3D book/newspaper page-turn stage ── */
+/* ── Real-life 3D book/newspaper FULL-SHEET page-turn stage ── */
 .paper-book-stage {
   position: relative;
-  perspective: 2000px;
-  perspective-origin: 50% 35%;
-  min-height: 490px;
-  overflow: hidden;
-  background: transparent;
+  max-width: 1060px;
+  margin: 0 auto;
+  perspective: 2200px;
+  perspective-origin: 50% 30%;
 }
 
-.paper-leaf {
-  background:
-    radial-gradient(rgba(42, 36, 32, 0.028) 1px, transparent 0) 0 0 / 5px 5px,
-    linear-gradient(180deg, #ede1cb 0%, var(--paper-deep) 100%);
-  padding: 1.55rem 0 1.4rem;
-  position: relative;
-}
-
-.paper-leaf-under.turning-in {
+.paper-sheet-under.turning-in {
   animation: paperReveal 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.paper-leaf-turn {
+.paper-sheet-turn {
   position: absolute;
   inset: 0;
-  z-index: 5;
+  z-index: 10;
+  margin: 0;
   pointer-events: none;
   backface-visibility: hidden;
   transform-style: preserve-3d;
   will-change: transform, opacity;
+  overflow: hidden;
 }
 
-.paper-leaf-turn::after {
+.paper-sheet-turn::after {
   content: '';
   position: absolute;
   inset: 0;
+  border-radius: 14px;
   pointer-events: none;
   opacity: 0;
 }
 
-.paper-leaf-turn.forward {
+.paper-sheet-turn.forward {
   transform-origin: left center;
-  border-right: 1px solid var(--rule-light);
   animation: turnForward 680ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
 }
 
-.paper-leaf-turn.forward::after {
+.paper-sheet-turn.forward::after {
   background: linear-gradient(
     90deg,
     rgba(42, 36, 32, 0.03) 0%,
-    rgba(42, 36, 32, 0.14) 48%,
-    rgba(255, 248, 232, 0.38) 68%,
-    rgba(42, 36, 32, 0.28) 100%
+    rgba(42, 36, 32, 0.16) 46%,
+    rgba(255, 248, 232, 0.36) 66%,
+    rgba(42, 36, 32, 0.3) 100%
   );
   animation: shadeTurn 680ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
 }
 
-.paper-leaf-turn.backward {
+.paper-sheet-turn.backward {
   transform-origin: right center;
-  border-left: 1px solid var(--rule-light);
   animation: turnBackward 680ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
 }
 
-.paper-leaf-turn.backward::after {
+.paper-sheet-turn.backward::after {
   background: linear-gradient(
     270deg,
     rgba(42, 36, 32, 0.03) 0%,
-    rgba(42, 36, 32, 0.14) 48%,
-    rgba(255, 248, 232, 0.38) 68%,
-    rgba(42, 36, 32, 0.28) 100%
+    rgba(42, 36, 32, 0.16) 46%,
+    rgba(255, 248, 232, 0.36) 66%,
+    rgba(42, 36, 32, 0.3) 100%
   );
   animation: shadeTurn 680ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+}
+
+.paper-leaf-body {
+  padding: 1.55rem 0 1.4rem;
+  min-height: 460px;
 }
 
 @keyframes turnForward {
@@ -365,10 +362,11 @@ body.clean-mode ::selection {
 
 .paper-dropcap::first-letter {
   float: left;
-  font-family: var(--font-condensed);
-  font-size: 3.45rem;
-  line-height: 0.84;
-  padding: 0.14rem 0.5rem 0 0;
+  font-family: var(--font-masthead);
+  font-weight: 800;
+  font-size: 3.5rem;
+  line-height: 0.78;
+  padding: 0.16rem 0.5rem 0 0;
   color: var(--accent-red);
 }
 
@@ -1196,9 +1194,9 @@ body.clean-mode ::selection {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .paper-leaf-turn,
-  .paper-leaf-turn::after,
-  .paper-leaf-under.turning-in {
+  .paper-sheet-turn,
+  .paper-sheet-turn::after,
+  .paper-sheet-under.turning-in {
     animation-duration: 1ms !important;
   }
 }
