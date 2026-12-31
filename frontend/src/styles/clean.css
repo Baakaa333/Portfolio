@@ -405,10 +405,10 @@ body.clean-mode ::selection {
 /* Wrapper uses filter: drop-shadow so the shadow hugs the torn edges */
 .wanted-poster-wrap {
   width: 100%;
-  max-width: 392px;
+  max-width: 390px;
   padding: 0.35rem;
-  filter: drop-shadow(0 10px 18px rgba(34, 22, 10, 0.34)) drop-shadow(0 2px 4px rgba(34, 22, 10, 0.25));
-  transform: rotate(1.1deg) scale(1);
+  filter: drop-shadow(0 12px 20px rgba(34, 22, 10, 0.36)) drop-shadow(0 2px 4px rgba(34, 22, 10, 0.25));
+  transform: rotate(0.8deg) scale(1);
   transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), filter 320ms cubic-bezier(0.22, 1, 0.36, 1);
   cursor: pointer;
 }
@@ -416,47 +416,46 @@ body.clean-mode ::selection {
 .wanted-poster-wrap:hover,
 .wanted-poster-wrap:focus-within {
   transform: rotate(0deg) scale(1.06) translateY(-6px);
-  filter: drop-shadow(0 24px 36px rgba(34, 22, 10, 0.42)) drop-shadow(0 6px 10px rgba(34, 22, 10, 0.28));
+  filter: drop-shadow(0 26px 40px rgba(34, 22, 10, 0.44)) drop-shadow(0 6px 10px rgba(34, 22, 10, 0.3));
   z-index: 3;
 }
 
 .wanted-poster {
   width: 100%;
+  aspect-ratio: 10 / 14;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   position: relative;
-  padding: 1.15rem 1.2rem 1.05rem;
-  color: #26180d;
+  padding: 0.85rem 1.05rem 0.72rem;
+  color: #24160b;
   text-align: center;
   border: none;
-  /* Irregular torn-edge polygon with side rips & notched corners */
   clip-path: polygon(
-    1.2% 1.8%, 7% 0.6%, 14% 1.9%, 22% 0.4%, 31% 1.3%, 40% 0.2%, 49% 1.1%, 58% 0.5%,
-    67% 1.5%, 76% 0.3%, 84% 1.4%, 92% 0.6%, 98.5% 2.1%,
-    99.4% 8%, 97.6% 14%, 99.2% 20%, 96.4% 25.5%, 99% 29%, 98.2% 38%,
-    99.6% 45%, 97.1% 52%, 98.8% 58%, 95.8% 62.5%, 99.1% 66%, 98.4% 76%,
-    99.5% 84%, 97.5% 91%, 98.6% 97.2%,
+    1.2% 1.4%, 7% 0.5%, 14% 1.6%, 22% 0.4%, 31% 1.2%, 40% 0.2%, 49% 1%, 58% 0.4%,
+    67% 1.3%, 76% 0.3%, 84% 1.2%, 92% 0.5%, 98.5% 1.8%,
+    99.4% 8%, 97.6% 14%, 99.2% 20%, 96.6% 25.5%, 99% 29%, 98.2% 38%,
+    99.6% 45%, 97.2% 52%, 98.8% 58%, 96% 62.5%, 99.1% 66%, 98.4% 76%,
+    99.5% 84%, 97.5% 91%, 98.6% 97.6%,
     92% 99.2%, 85% 97.8%, 77% 99.4%, 68% 98.1%, 59% 99.6%, 50% 97.9%,
-    42% 99.5%, 33% 98.2%, 25% 99.3%, 17% 97.5%, 9% 99.1%, 2.4% 97.6%,
+    42% 99.5%, 33% 98.2%, 25% 99.3%, 17% 97.6%, 9% 99.1%, 2.4% 97.8%,
     0.8% 90%, 2.6% 83%, 0.4% 75%, 3.1% 68%, 0.7% 61%, 1.9% 53%,
     3.9% 47%, 0.5% 42%, 1.8% 34%, 0.6% 26%, 2.4% 18%, 0.7% 10%
   );
   background:
-    /* Age/water stain blotches & foxing spots */
-    radial-gradient(ellipse 38% 24% at 14% 12%, rgba(92, 54, 18, 0.32), transparent 72%),
-    radial-gradient(ellipse 34% 28% at 88% 82%, rgba(74, 42, 14, 0.36), transparent 70%),
-    radial-gradient(ellipse 26% 18% at 82% 22%, rgba(110, 66, 22, 0.24), transparent 72%),
-    radial-gradient(ellipse 22% 16% at 18% 78%, rgba(86, 50, 16, 0.28), transparent 72%),
+    radial-gradient(ellipse 38% 24% at 14% 12%, rgba(92, 54, 18, 0.34), transparent 72%),
+    radial-gradient(ellipse 34% 28% at 88% 82%, rgba(74, 42, 14, 0.38), transparent 70%),
+    radial-gradient(ellipse 26% 18% at 82% 22%, rgba(110, 66, 22, 0.25), transparent 72%),
+    radial-gradient(ellipse 22% 16% at 18% 78%, rgba(86, 50, 16, 0.3), transparent 72%),
     radial-gradient(circle at 63% 71%, rgba(62, 34, 10, 0.22) 0, transparent 14%),
     radial-gradient(circle at 29% 38%, rgba(72, 40, 12, 0.14) 0, transparent 18%),
-    /* Fibrous SVG paper grain */
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E"),
-    /* Base aged parchment gradient */
-    radial-gradient(circle at 50% 42%, #dec08b 0%, #c8a268 58%, #9f7844 100%);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.24'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 50% 42%, #e1c38d 0%, #c9a367 58%, #9b733e 100%);
   box-shadow:
-    inset 0 0 42px rgba(64, 34, 10, 0.55),
-    inset 0 0 12px rgba(42, 22, 6, 0.65);
+    inset 0 0 42px rgba(64, 34, 10, 0.56),
+    inset 0 0 12px rgba(42, 22, 6, 0.68);
 }
 
-/* Fold creases like a poster folded for centuries */
 .wanted-poster::before {
   content: '';
   position: absolute;
@@ -464,12 +463,10 @@ body.clean-mode ::selection {
   pointer-events: none;
   z-index: 2;
   background:
-    linear-gradient(180deg, transparent 48.8%, rgba(42, 24, 8, 0.22) 49.6%, rgba(255, 240, 200, 0.18) 50.2%, transparent 51.2%),
-    linear-gradient(90deg, transparent 49.2%, rgba(42, 24, 8, 0.14) 49.8%, rgba(255, 240, 200, 0.1) 50.4%, transparent 51.2%),
-    linear-gradient(127deg, transparent 78%, rgba(42, 24, 8, 0.14) 79%, transparent 80%);
+    linear-gradient(180deg, transparent 48.8%, rgba(42, 24, 8, 0.22) 49.6%, rgba(255, 240, 200, 0.16) 50.2%, transparent 51.2%),
+    linear-gradient(90deg, transparent 49.2%, rgba(42, 24, 8, 0.14) 49.8%, rgba(255, 240, 200, 0.1) 50.4%, transparent 51.2%);
 }
 
-/* Subtle worn-ink speckling overlay */
 .wanted-poster::after {
   content: '';
   position: absolute;
@@ -483,101 +480,123 @@ body.clean-mode ::selection {
   mix-blend-mode: multiply;
 }
 
+/* Huge full-width WANTED matching poster proportions */
 .wanted-heading {
   position: relative;
   z-index: 1;
-  margin: 0 0 0.42rem;
-  font-family: var(--font-banner);
-  font-size: clamp(2.4rem, 5vw, 3.3rem);
+  margin: 0.05rem 0 0.3rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(3.3rem, 7vw, 4.4rem);
   font-weight: 800;
-  line-height: 0.94;
-  letter-spacing: 0.16em;
-  color: rgba(36, 22, 11, 0.92);
-  text-shadow: 0 1px 0 rgba(255, 236, 194, 0.35), 1px 2px 3px rgba(42, 24, 8, 0.22);
+  line-height: 0.86;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(34, 20, 9, 0.94);
+  transform: scaleX(0.96) scaleY(1.08);
+  transform-origin: center top;
+  text-shadow: 0 1px 0 rgba(255, 236, 194, 0.35), 1px 2px 2px rgba(42, 24, 8, 0.2);
 }
 
+/* Blank photo placeholder frame matching exact poster box size & border */
 .wanted-photo-box {
   position: relative;
   z-index: 1;
-  border: 2.5px solid rgba(38, 22, 10, 0.88);
-  background: #23160b;
-  overflow: hidden;
-  margin-bottom: 0.55rem;
-  box-shadow: 0 2px 6px rgba(34, 18, 6, 0.35);
-}
-
-.wanted-photo-box img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  filter: sepia(0.38) contrast(1.08) brightness(0.92) saturate(0.75);
-  transition: filter 320ms ease, transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.wanted-poster-wrap:hover .wanted-photo-box img {
-  filter: sepia(0.18) contrast(1.06) brightness(1) saturate(0.92);
-  transform: scale(1.03);
-}
-
-.wanted-sub {
-  position: relative;
-  z-index: 1;
-  font-family: var(--font-banner);
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  color: rgba(38, 22, 10, 0.9);
-  margin: 0.15rem 0 0.12rem;
-}
-
-.wanted-name-row {
-  position: relative;
-  z-index: 1;
+  flex: 1 1 auto;
+  min-height: 215px;
+  border: 2.5px solid rgba(30, 18, 8, 0.92);
+  margin: 0.22rem 0.72rem 0.45rem;
+  background:
+    linear-gradient(180deg, rgba(226, 202, 158, 0.28) 0%, rgba(196, 165, 114, 0.34) 100%);
+  box-shadow: inset 0 0 18px rgba(48, 28, 10, 0.28);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
+  gap: 0.35rem;
+  overflow: hidden;
+  transition: background-color 280ms ease;
 }
 
-.wanted-ornament {
-  font-family: var(--font-masthead);
-  font-size: 1.5rem;
-  line-height: 1;
-  color: rgba(38, 22, 10, 0.78);
+.wanted-photo-slot-label {
+  font-family: var(--font-banner);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(43, 25, 10, 0.62);
+}
+
+.wanted-photo-slot-sub {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  color: rgba(43, 25, 10, 0.52);
+}
+
+/* Lower section flanked by curly side scrolls */
+.wanted-lower {
+  position: relative;
+  z-index: 1;
+  padding: 0 1.25rem;
+}
+
+.wanted-scroll {
+  position: absolute;
+  top: 0.08rem;
+  bottom: 1.85rem;
+  width: 22px;
+  color: rgba(34, 20, 9, 0.88);
+  pointer-events: none;
+}
+
+.wanted-scroll.left { left: -0.15rem; }
+.wanted-scroll.right { right: -0.15rem; transform: scaleX(-1); }
+
+.wanted-sub {
+  font-family: var(--font-banner);
+  font-size: 1.28rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.1;
+  color: rgba(34, 20, 9, 0.94);
+  margin: 0.05rem 0 0.18rem;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 0.25rem;
 }
 
 .wanted-name {
-  margin: 0;
+  margin: 0.05rem 0 0.18rem;
   font-family: var(--font-condensed);
-  font-size: clamp(1.95rem, 3.6vw, 2.55rem);
+  font-size: clamp(2.15rem, 4.4vw, 2.85rem);
   font-weight: 400;
-  line-height: 1.04;
-  letter-spacing: 0.06em;
+  line-height: 0.98;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: rgba(34, 20, 9, 0.94);
+  color: rgba(34, 20, 9, 0.95);
+  transform: scaleY(1.08);
   text-shadow: 0 1px 0 rgba(255, 236, 194, 0.3);
 }
 
 .wanted-bounty {
-  position: relative;
-  z-index: 1;
-  margin: 0.32rem 0 0.48rem;
+  margin: 0.32rem 0 0.38rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
   font-family: var(--font-mono);
-  font-size: 1.15rem;
+  font-size: 1.18rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  color: rgba(34, 20, 9, 0.92);
+  letter-spacing: 0.16em;
+  color: rgba(34, 20, 9, 0.94);
   font-variant-numeric: tabular-nums;
 }
 
-.wanted-bounty-sym {
-  display: inline-block;
-  font-family: var(--font-banner);
-  font-weight: 800;
-  font-size: 1.25rem;
-  margin-right: 0.35rem;
-  color: #7c2419;
+.wanted-belly {
+  width: 24px;
+  height: 28px;
+  color: rgba(34, 20, 9, 0.94);
+  flex-shrink: 0;
 }
 
 .wanted-footer {
@@ -586,28 +605,28 @@ body.clean-mode ::selection {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 0.75rem;
-  padding-top: 0.35rem;
-  border-top: 1px solid rgba(43, 25, 10, 0.38);
+  gap: 0.5rem;
+  padding: 0.2rem 0.9rem 0.12rem;
   text-align: left;
 }
 
 .wanted-fineprint {
   font-family: var(--font-mono);
-  font-size: 0.48rem;
-  line-height: 1.32;
-  letter-spacing: 0.02em;
+  font-size: 0.42rem;
+  line-height: 1.28;
+  letter-spacing: 0.015em;
   text-transform: uppercase;
-  color: rgba(43, 25, 10, 0.86);
+  color: rgba(34, 20, 9, 0.86);
   max-width: 195px;
 }
 
 .wanted-stamp {
   font-family: var(--font-banner);
-  font-size: 1.05rem;
+  font-size: 1.38rem;
   font-weight: 800;
-  letter-spacing: 0.14em;
-  color: rgba(34, 20, 9, 0.9);
+  line-height: 0.9;
+  letter-spacing: 0.08em;
+  color: rgba(34, 20, 9, 0.92);
   flex-shrink: 0;
 }
 

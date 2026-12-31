@@ -1,7 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import axios from 'axios'
 import { PROFILE as LOCAL_PROFILE } from '../../data/profile'
-import frontpageHero from '../../assets/frontpage-hero.jpg'
 import ContactForm from './ContactForm'
 import CVEDownload from './CVEDownload'
 
@@ -183,27 +182,46 @@ export default function CleanLayout({ typedSoFar = '' }) {
               <div className="wanted-poster-wrap">
                 <figure className="wanted-poster" style={{ margin: 0 }}>
                   <div className="wanted-heading">WANTED</div>
-                  <div className="wanted-photo-box">
-                    <img
-                      src={frontpageHero}
-                      alt={`${profile.meta.name} (${profile.meta.alias}) bounty poster`}
-                    />
+
+                  <div className="wanted-photo-box" aria-label="Photo placeholder slot">
+                    <span className="wanted-photo-slot-label">Your Photo Here</span>
+                    <span className="wanted-photo-slot-sub">Paste image into this frame</span>
                   </div>
-                  <div className="wanted-sub">DEAD OR ALIVE</div>
-                  <div className="wanted-name-row">
-                    <span className="wanted-ornament" aria-hidden="true">❧</span>
-                    <h3 className="wanted-name">{profile.meta.alias}</h3>
-                    <span className="wanted-ornament" aria-hidden="true">☙</span>
+
+                  <div className="wanted-lower">
+                    <svg className="wanted-scroll left" viewBox="0 0 24 140" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                      <path d="M18 14 C18 4, 8 4, 8 14 C8 28, 16 36, 16 56 C16 78, 6 88, 6 108 C6 122, 16 132, 14 137 C10 139, 4 135, 6 129" />
+                      <path d="M15 26 C8 26, 7 34, 13 36" />
+                      <path d="M12 104 C18 104, 19 113, 13 116" />
+                    </svg>
+                    <svg className="wanted-scroll right" viewBox="0 0 24 140" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                      <path d="M18 14 C18 4, 8 4, 8 14 C8 28, 16 36, 16 56 C16 78, 6 88, 6 108 C6 122, 16 132, 14 137 C10 139, 4 135, 6 129" />
+                      <path d="M15 26 C8 26, 7 34, 13 36" />
+                      <path d="M12 104 C18 104, 19 113, 13 116" />
+                    </svg>
+
+                    <div className="wanted-sub">
+                      <span>DEAD</span>
+                      <span>OR</span>
+                      <span>ALIVE</span>
+                    </div>
+                    <h3 className="wanted-name">{profile.meta.name.split(' ')[0]} · {profile.meta.alias}</h3>
+                    <div className="wanted-bounty">
+                      <svg className="wanted-belly" viewBox="0 0 32 38" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+                        <path d="M10 3v32M18 3v32" />
+                        <path d="M6 10h14c5 0 6 8 0 9H8c7 0 9 10 1 11H5" />
+                      </svg>
+                      <span>300.000.000-</span>
+                    </div>
                   </div>
-                  <div className="wanted-bounty">
-                    <span className="wanted-bounty-sym" aria-hidden="true">฿</span>
-                    300,000,000-
-                  </div>
+
                   <div className="wanted-footer">
                     <div className="wanted-fineprint">
-                      This developer is wanted for shipping cross-platform systems and hardening fragile networks.
+                      KONO SAKUHIN WA FICTION DETHUNODE JITSUZAISURU JINBUTSU DANTAI SONOTA
+                      NO SOSHIKI TO DOITSU NO MEISHOU GA GEKICHUU NI TOUJYOU SHITATOSHITEMO
+                      JITSUZAI NA MONOTOHA ISSAI MUKANKEIDETH.
                     </div>
-                    <div className="wanted-stamp">MERN</div>
+                    <div className="wanted-stamp">MARINE</div>
                   </div>
                 </figure>
               </div>
