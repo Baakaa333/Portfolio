@@ -121,7 +121,7 @@ export default function CleanLayout({ typedSoFar = '' }) {
           <section className="paper-front-grid">
             <div className="paper-front-left">
               <h2 className="paper-story-title">
-                {profile.meta.name}: Flutter Engineering &amp; Network Defense
+                {profile.meta.name}: MERN Stack Engineering &amp; Network Defense
               </h2>
               <p className="paper-lead-body paper-dropcap">{profile.about}</p>
               <div className="paper-quote-box">

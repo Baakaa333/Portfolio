@@ -3,7 +3,7 @@ export const SEED_PROFILE = {
   meta: {
     name: 'Prajwal Chaudhary',
     alias: 'baakaa',
-    title: 'Flutter Developer & Ethical Hacker',
+    title: 'MERN Stack Developer & Ethical Hacker',
     tagline: "I build cross-platform systems and break the ones that shouldn't be standing.",
     location: 'Itahari 7, Sunsari, Nepal',
     email: 'prajwalch75@gmail.com',
@@ -14,14 +14,14 @@ export const SEED_PROFILE = {
   },
   roles: [
     {
-      id: 'flutter_dev',
-      title: 'Flutter Developer',
-      tagline: 'Cross-platform mobile & web UI engineer',
+      id: 'mern_dev',
+      title: 'MERN Stack Developer',
+      tagline: 'Full-stack MongoDB, Express, React & Node.js engineer',
       description:
-        'Designing and shipping smooth, pixel-perfect mobile and web applications using ' +
-        'Flutter and Dart. Experienced with BLoC and Provider state management patterns, ' +
-        'REST API integration, and building responsive interfaces that feel native on every platform.',
-      keywords: ['Flutter', 'Dart', 'BLoC', 'Provider', 'Mobile UI', 'Cross-Platform'],
+        'Designing and shipping full-stack web applications using MongoDB, Express.js, ' +
+        'React, and Node.js. Experienced with REST API design, responsive editorial UIs, ' +
+        'authentication flows, and reliable client-server architecture.',
+      keywords: ['MongoDB', 'Express.js', 'React', 'Node.js', 'REST APIs', 'Full-Stack'],
     },
     {
       id: 'ethical_hacker',
@@ -35,9 +35,9 @@ export const SEED_PROFILE = {
     },
   ],
   about:
-    "I am Prajwal Chaudhary — alias baakaa. Flutter developer and ethical hacker currently " +
+    "I am Prajwal Chaudhary — alias baakaa. MERN stack developer and ethical hacker currently " +
     "pursuing a Bachelor's in BIT at Itahari International College. I dropped out of London " +
-    'Metropolitan University to bet on building real systems. I ship mobile apps, harden networks, ' +
+    'Metropolitan University to bet on building real systems. I ship full-stack web apps, harden networks, ' +
     "and automate workflows. When I'm not building, I'm breaking — ethically.",
   aboutSystem:
     "This portfolio is a dual-interface MERN-stack platform engineered by 'baakaa'. " +
