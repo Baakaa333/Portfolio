@@ -143,6 +143,7 @@ export default function CleanLayout({ typedSoFar = '' }) {
     switch (PAGES[idx].id) {
       case 'front-page':
         return (
+          <>
           <section className="paper-front-grid">
             <div className="paper-front-left">
               <h2 className="paper-story-title">
@@ -184,6 +185,7 @@ export default function CleanLayout({ typedSoFar = '' }) {
                   <div className="wanted-heading">WANTED</div>
 
                   <div className="wanted-photo-box" aria-label="Photo placeholder slot">
+                    <span className="wanted-ink-stamp" aria-hidden="true">VERIFIED</span>
                     <span className="wanted-photo-slot-label">Your Photo Here</span>
                     <span className="wanted-photo-slot-sub">Paste image into this frame</span>
                   </div>
@@ -207,8 +209,10 @@ export default function CleanLayout({ typedSoFar = '' }) {
                     </div>
                     <h3 className="wanted-name">{profile.meta.alias}</h3>
                     <div className="wanted-bounty">
-                      <span className="wanted-btc" aria-hidden="true">₿</span>
-                      <span>0.1337</span>
+                      <span className="wanted-bounty-default">
+                        <span className="wanted-btc" aria-hidden="true">₿</span> 0.1337
+                      </span>
+                      <span className="wanted-bounty-alt">CVE-2026-1337</span>
                     </div>
                   </div>
 
@@ -233,6 +237,32 @@ export default function CleanLayout({ typedSoFar = '' }) {
               </div>
             </div>
           </section>
+
+          <section className="paper-classifieds-band" aria-label="Classifieds and deprecated log">
+            <div>
+              <div className="paper-subhead">Classifieds · Notices</div>
+              <div className="paper-classifieds-grid">
+                <div className="paper-ad-box">
+                  <strong>For Hire · Full-Stack</strong>
+                  MERN Stack Developer available for web apps, REST APIs, and clean UI work. Will delete your stray <code>console.log</code>s.
+                </div>
+                <div className="paper-ad-box">
+                  <strong>Security Notice</strong>
+                  Authorized network auditing, Wi-Fi assessments, and API hardening reports delivered on schedule.
+                </div>
+              </div>
+            </div>
+            <div className="paper-obituary">
+              <div className="paper-subhead" style={{ marginBottom: '0.2rem' }}>Deprecated · In Memoriam</div>
+              <ul className="paper-obituary-list">
+                <li><span>RIP</span>Plaintext passwords in contact forms</li>
+                <li><span>RIP</span>Hotfixing directly on production at 2 AM</li>
+                <li><span>RIP</span>&ldquo;Temporary&rdquo; <code>console.log(&apos;here&apos;)</code></li>
+                <li><span>RIP</span>Bloated WordPress theme plugins</li>
+              </ul>
+            </div>
+          </section>
+          </>
         )
 
       case 'projects':
@@ -501,15 +531,19 @@ export default function CleanLayout({ typedSoFar = '' }) {
         className={`paper-sheet ${extraClass}`}
         aria-hidden={isGhost || undefined}
       >
-        {/* Subtle live status bar */}
+        {/* Subtle live status bar + weather/telemetry widget */}
         <div className="paper-utility">
           <div className="paper-utility-group">
             <span>{profile.meta.location}</span>
+            <span className="paper-weather-box">
+              <span>☕ Coffee Level:</span>
+              <span className="paper-weather-alert">Critical</span>
+            </span>
           </div>
           <div className="paper-utility-group">
             <span>
               <span className={`paper-status-dot ${apiOnline ? '' : 'offline'}`} />
-              {apiOnline ? 'MERN Press Live' : 'Static Edition'}
+              {apiOnline ? 'MERN Press Live · 200 OK' : 'Static Edition'}
             </span>
             {!isGhost && typedSoFar && <span className="paper-sudo-echo">&gt; {typedSoFar}_</span>}
           </div>
@@ -530,7 +564,9 @@ export default function CleanLayout({ typedSoFar = '' }) {
         <div className="paper-dateline">
           <span>{PAGES[idx].section}</span>
           <span className="paper-star" aria-hidden="true">✳</span>
-          <span>GITHUB.COM/BAAKAA333</span>
+          <span>EDITION: LOCALHOST</span>
+          <span className="paper-star" aria-hidden="true">✳</span>
+          <span>STATUS: {apiOnline ? '200 OK' : 'OFFLINE'}</span>
           <span className="paper-star" aria-hidden="true">✳</span>
           <span>{TODAY_LABEL}</span>
         </div>

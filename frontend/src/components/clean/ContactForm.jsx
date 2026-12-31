@@ -74,11 +74,15 @@ export default function ContactForm() {
   }
 
   return (
-    <div>
+    <div className="telegraph-box">
+      <div className="telegraph-header">
+        <span>Telegraph Dispatch · Letters to the Editor</span>
+        <span className="telegraph-stamp">PGP · STOP</span>
+      </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.25rem' }}>
         <div className="paper-form-grid">
           <div className="paper-field">
-            <label htmlFor="contact-name">Correspondent Name</label>
+            <label htmlFor="contact-name">Sender Name</label>
             <input
               id="contact-name"
               className="paper-input"
@@ -89,7 +93,7 @@ export default function ContactForm() {
             />
           </div>
           <div className="paper-field">
-            <label htmlFor="contact-email">Return Address (Email)</label>
+            <label htmlFor="contact-email">Return Wire (Email)</label>
             <input
               id="contact-email"
               className="paper-input"
@@ -108,7 +112,7 @@ export default function ContactForm() {
             placeholder="Write your note, project brief, or security inquiry..."
             value={form.message}
             onChange={(e) => update('message', e.target.value)}
-            style={{ minHeight: 135, resize: 'vertical' }}
+            style={{ minHeight: 130, resize: 'vertical' }}
           />
         </div>
       </div>
@@ -121,19 +125,19 @@ export default function ContactForm() {
           onClick={handleEncrypt}
           disabled={!form.name || !form.email || !form.message}
         >
-          Encrypt with PGP
+          Encrypt Telegraph · STOP
         </button>
       )}
 
       {phase === 'encrypting' && (
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--press-red)' }}>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--accent-red)' }}>
           Encrypting letter in browser...
         </div>
       )}
 
       {phase === 'encrypted' && (
         <div>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', marginBottom: '0.5rem', color: 'var(--press-green)' }}>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', marginBottom: '0.5rem', color: 'var(--accent-teal)' }}>
             PGP armor ready — plaintext stays on your device
           </div>
           <pre className="paper-pgp-block" style={{ marginBottom: '1rem' }}>
@@ -146,7 +150,7 @@ export default function ContactForm() {
               className="press-btn press-btn-accent"
               onClick={handleSend}
             >
-              Send Encrypted Dispatch
+              Dispatch via Wire
             </button>
             <button type="button" className="press-btn" onClick={() => setPhase('idle')}>
               Re-encrypt
