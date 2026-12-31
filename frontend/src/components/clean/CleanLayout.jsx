@@ -205,7 +205,7 @@ export default function CleanLayout({ typedSoFar = '' }) {
                       <span>OR</span>
                       <span>ALIVE</span>
                     </div>
-                    <h3 className="wanted-name">{profile.meta.name.split(' ')[0]} · {profile.meta.alias}</h3>
+                    <h3 className="wanted-name">{profile.meta.alias}</h3>
                     <div className="wanted-bounty">
                       <svg className="wanted-belly" viewBox="0 0 32 38" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
                         <path d="M10 3v32M18 3v32" />
