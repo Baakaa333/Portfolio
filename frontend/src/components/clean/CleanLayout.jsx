@@ -22,7 +22,6 @@ const PAGES = [
 ]
 
 const SINGLE_TURN_MS = 680
-const MULTI_TURN_MS = 280
 
 function getInitialPageIndex() {
   const hash = window.location.hash.replace('#', '')
@@ -37,14 +36,9 @@ export default function CleanLayout({ typedSoFar = '' }) {
   const [copied, setCopied] = useState(false)
 
   const [pageIdx, setPageIdx] = useState(getInitialPageIndex)
-  const [turnState, setTurnState] = useState(null) // { fromIdx, direction, key, durationMs }
+  const [turnState, setTurnState] = useState(null) // { fromIdx, direction, key }
   const turnTimerRef = useRef(null)
-  const stepRef = useRef(0)
-  const currentIdxRef = useRef(pageIdx)
-
-  useEffect(() => {
-    currentIdxRef.current = pageIdx
-  }, [pageIdx])
+  const turnKeyRef = useRef(0)
 
   useEffect(() => {
     let active = true
@@ -74,43 +68,25 @@ export default function CleanLayout({ typedSoFar = '' }) {
     }
   }, [])
 
-  const goToPage = useCallback((targetIdx) => {
-    if (targetIdx < 0 || targetIdx >= PAGES.length || targetIdx === currentIdxRef.current) return
-    if (turnTimerRef.current) clearTimeout(turnTimerRef.current)
+  const goToPage = useCallback(
+    (targetIdx) => {
+      if (targetIdx < 0 || targetIdx >= PAGES.length || targetIdx === pageIdx) return
+      if (turnTimerRef.current) clearTimeout(turnTimerRef.current)
 
-    const distance = Math.abs(targetIdx - currentIdxRef.current)
-    const durationMs = distance > 1 ? MULTI_TURN_MS : SINGLE_TURN_MS
-    const step = targetIdx > currentIdxRef.current ? 1 : -1
-    const direction = step > 0 ? 'forward' : 'backward'
-
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-
-    const runStep = () => {
-      const fromIdx = currentIdxRef.current
-      if (fromIdx === targetIdx) {
-        setTurnState(null)
-        turnTimerRef.current = null
-        return
-      }
-      const nextIdx = fromIdx + step
-      stepRef.current += 1
-      currentIdxRef.current = nextIdx
-      setTurnState({ fromIdx, direction, key: stepRef.current, durationMs })
-      setPageIdx(nextIdx)
-      window.history.replaceState(null, '', `#${PAGES[nextIdx].id}`)
+      const direction = targetIdx > pageIdx ? 'forward' : 'backward'
+      turnKeyRef.current += 1
+      setTurnState({ fromIdx: pageIdx, direction, key: turnKeyRef.current })
+      setPageIdx(targetIdx)
+      window.history.replaceState(null, '', `#${PAGES[targetIdx].id}`)
+      window.scrollTo({ top: 0, behavior: 'smooth' })
 
       turnTimerRef.current = setTimeout(() => {
-        if (currentIdxRef.current === targetIdx) {
-          setTurnState(null)
-          turnTimerRef.current = null
-        } else {
-          runStep()
-        }
-      }, durationMs)
-    }
-
-    runStep()
-  }, [])
+        setTurnState(null)
+        turnTimerRef.current = null
+      }, SINGLE_TURN_MS)
+    },
+    [pageIdx]
+  )
 
   useEffect(() => () => clearTimeout(turnTimerRef.current), [])
 
@@ -654,10 +630,7 @@ export default function CleanLayout({ typedSoFar = '' }) {
 
   return (
     <div className="paper-page">
-      <div
-        className="paper-book-stage"
-        style={{ '--turn-ms': `${turnState?.durationMs || SINGLE_TURN_MS}ms` }}
-      >
+      <div className="paper-book-stage">
         {isTurningBack ? (
           <>
             {renderSheet(turnState.fromIdx, 'paper-sheet-under', false)}
