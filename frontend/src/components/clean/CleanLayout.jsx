@@ -13,7 +13,7 @@ const TODAY_LABEL = new Date()
   .toUpperCase()
 
 const PAGES = [
-  { id: 'front-page', label: 'Front Page', banner: 'Action Granted', section: '' },
+  { id: 'front-page', label: 'Front Page', banner: 'Breaking System', section: '' },
   { id: 'projects', label: 'Projects', banner: 'Project Dispatches', section: 'Section A' },
   { id: 'skills', label: 'Skills & Career', banner: 'Skills & Career', section: 'Section B' },
   { id: 'labs', label: 'Security Labs', banner: 'Security Labs', section: 'Section C' },
