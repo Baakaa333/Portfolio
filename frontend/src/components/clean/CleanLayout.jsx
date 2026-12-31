@@ -575,18 +575,29 @@ export default function CleanLayout({ typedSoFar = '' }) {
     )
   }
 
+  const isTurningBack = turnState?.direction === 'backward'
+
   return (
     <div className="paper-page">
       <div className="paper-book-stage">
-        {renderSheet(
-          pageIdx,
-          `paper-sheet-under ${turnState ? 'turning-in' : ''}`,
-          false
-        )}
-        {turnState && renderSheet(
-          turnState.fromIdx,
-          `paper-sheet-turn ${turnState.direction}`,
-          true
+        {isTurningBack ? (
+          <>
+            {renderSheet(turnState.fromIdx, 'paper-sheet-under', false)}
+            {renderSheet(pageIdx, 'paper-sheet-turn backward', true)}
+          </>
+        ) : (
+          <>
+            {renderSheet(
+              pageIdx,
+              `paper-sheet-under ${turnState ? 'turning-in' : ''}`,
+              false
+            )}
+            {turnState && renderSheet(
+              turnState.fromIdx,
+              'paper-sheet-turn forward',
+              true
+            )}
+          </>
         )}
       </div>
     </div>

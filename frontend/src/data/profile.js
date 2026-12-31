@@ -79,9 +79,9 @@ export const PROFILE = {
   skillCategories: [
     {
       category: "languages",
-      label: "Languages & Mobile",
+      label: "Languages & Stack",
       skills: [
-        { name: "Web Dev: HTML/CSS/JavaScript", level: 85 },
+        { name: "MERN Stack", level: 85 },
         { name: "Python", level: 80 },
         { name: "Dart / Flutter", level: 78 },
         { name: "C Programming", level: 75 },
@@ -102,36 +102,25 @@ export const PROFILE = {
       ],
     },
     {
-      category: "ai_automation",
-      label: "AI / ML & Automation",
+      category: "databases",
+      label: "Databases",
       skills: [
-        { name: "n8n Workflow Automation", level: 80 },
-        { name: "AI Tool Integration", level: 75 },
-      ],
-    },
-    {
-      category: "web_cms",
-      label: "Web & Content Ecosystems",
-      skills: [
-        { name: "WordPress Architecture & Security", level: 78 },
-        { name: "MySQL / Databases", level: 75 },
+        { name: "MongoDB / MySQL", level: 75 },
       ],
     },
   ],
 
   // Flat list for skills bars (used in hacker view mode)
   skills: [
-    { name: "Web Dev: HTML/CSS/JavaScript", level: 85, category: "frontend" },
+    { name: "MERN Stack", level: 85, category: "languages" },
     { name: "Network Penetration Testing", level: 85, category: "security" },
     { name: "Wi-Fi Auditing (Aircrack-ng)", level: 85, category: "security" },
     { name: "Python", level: 80, category: "languages" },
     { name: "Wireshark / Traffic Analysis", level: 80, category: "security" },
-    { name: "n8n Workflow Automation", level: 80, category: "ai_automation" },
     { name: "Dart / Flutter", level: 78, category: "languages" },
     { name: "Bettercap / MitM", level: 78, category: "security" },
-    { name: "WordPress Architecture", level: 78, category: "web_cms" },
     { name: "C Programming", level: 75, category: "languages" },
-    { name: "MySQL / Databases", level: 75, category: "databases" },
+    { name: "MongoDB / MySQL", level: 75, category: "databases" },
     { name: "TypeScript", level: 72, category: "languages" },
     { name: "Metasploit Framework", level: 72, category: "security" },
     { name: "Java", level: 70, category: "languages" },
