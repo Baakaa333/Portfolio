@@ -2,7 +2,7 @@ import { useState, useRef, useEffect, useCallback } from 'react'
 import { PROFILE } from '../../data/profile'
 import axios from 'axios'
 
-const API = 'http://localhost:8000'
+const API = ''
 
 const HELP_TEXT = `
 ╔═══════════════════════════════════════════════════════════╗
@@ -258,7 +258,7 @@ export default function CLIMode({ onSwitchView, onExit, isRoot, onRootEscalation
         URL.revokeObjectURL(url)
         appendLines([{ text: '  CVE-2026-CORE-baakaa.md exfiltrated.', color: '#00ff41' }])
       } catch {
-        appendLines([{ text: '  ERROR: Backend offline. Run uvicorn.', color: '#ff0000' }])
+        appendLines([{ text: '  ERROR: Backend offline. Start server on :5000.', color: '#ff0000' }])
       }
 
     // ── CLEAR ─────────────────────────────────────────────────

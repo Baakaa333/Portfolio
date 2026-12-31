@@ -1,207 +1,577 @@
-import { useState, useEffect } from 'react'
-import { PROFILE } from '../../data/profile'
-import Hero from './Hero'
-// typedSoFar is passed from App.jsx and forwarded to Hero for live sudo su echo
-import About from './About'
-import Skills from './Skills'
-import ProjectGlobe from './ProjectGlobe'
-import CodePlayground from './CodePlayground'
+import { useState, useEffect, useCallback, useRef } from 'react'
+import axios from 'axios'
+import { PROFILE as LOCAL_PROFILE } from '../../data/profile'
 import ContactForm from './ContactForm'
 import CVEDownload from './CVEDownload'
-import { motion, AnimatePresence } from 'framer-motion'
 
-function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
-  useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 24)
-    window.addEventListener('scroll', fn, { passive: true })
-    return () => window.removeEventListener('scroll', fn)
-  }, [])
-  return (
-    <nav className={`clean-nav ${scrolled ? 'scrolled' : ''}`}>
-      <div className="container nav-inner">
-        <a href="#hero" className="nav-logo">
-          {PROFILE.meta.alias}<span>.</span>
-        </a>
-        <ul className="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#playground">Code</a></li>
-          <li><a href="#system">System</a></li>
-          <li><a href="#contact" className="nav-cta">Contact</a></li>
-        </ul>
-      </div>
-    </nav>
-  )
-}
+const TODAY_LABEL = new Date().toLocaleDateString('en-US', {
+  weekday: 'long',
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+})
 
-function AboutSystem() {
-  const [open, setOpen] = useState(false)
-  return (
-    <section id="system" className="section" style={{ background: 'var(--bg-secondary)' }}>
-      <div className="container">
-        <div style={{ maxWidth: 780, margin: '0 auto' }}>
-          <div className="section-label">Meta</div>
-          <h2 className="display-lg" style={{ marginBottom: '1rem' }}>
-            About the <span className="gradient-text">System</span>
-          </h2>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '1.0625rem', lineHeight: 1.75, marginBottom: '1.5rem', maxWidth: 580 }}>
-            This isn't an ordinary portfolio. It's a custom-engineered dual-interface platform
-            built and crafted entirely by <strong>baakaa</strong>.
-          </p>
+const PAGES = [
+  { id: 'front-page', label: 'Front Page', section: 'Page 1 · Lead Story' },
+  { id: 'projects', label: 'Projects', section: 'Page 2 · Section A' },
+  { id: 'skills', label: 'Skills & Career', section: 'Page 3 · Section B' },
+  { id: 'labs', label: 'Security Labs', section: 'Page 4 · Section C' },
+  { id: 'code-press', label: 'Code Press', section: 'Page 5 · Section D' },
+  { id: 'contact', label: 'Contact & CVE', section: 'Page 6 · Section E' },
+]
 
-          <button
-            onClick={() => setOpen(o => !o)}
-            className="btn btn-secondary"
-            style={{ marginBottom: '1.5rem' }}
-          >
-            {open ? '▲ Hide System Data' : '▼ Reveal System Data'}
-          </button>
+const TURN_MS = 680
 
-          <AnimatePresence>
-            {open && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.35 }}
-                style={{ overflow: 'hidden' }}
-              >
-                <div className="card" style={{ padding: '2rem', borderLeft: '4px solid var(--accent)', marginBottom: '1.5rem' }}>
-                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--accent)', marginBottom: '1rem', letterSpacing: '0.1em' }}>
-                    SYSTEM MANIFEST / about_system
-                  </div>
-                  <p style={{ color: 'var(--text-primary)', lineHeight: 1.8, fontSize: '1rem', marginBottom: '1.5rem' }}>
-                    {PROFILE.aboutSystem}
-                  </p>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '1rem' }}>
-                    {[
-                      { label: 'Frontend', value: 'React JSX + Vite' },
-                      { label: 'Backend', value: 'Python FastAPI' },
-                      { label: 'Animation', value: 'Framer Motion' },
-                      { label: '3D Globe', value: 'Three.js / R3F' },
-                      { label: 'Security', value: 'OpenPGP.js' },
-                      { label: 'Terminal', value: 'Custom React Shell' },
-                    ].map(item => (
-                      <div key={item.label} className="card" style={{ padding: '1rem', textAlign: 'center' }}>
-                        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--text-muted)', marginBottom: '0.375rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-                          {item.label}
-                        </div>
-                        <div style={{ fontWeight: 700, fontSize: '0.9375rem' }}>{item.value}</div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div style={{
-                  fontFamily: 'var(--font-mono)', fontSize: '0.8125rem', lineHeight: 1.9,
-                  color: 'var(--text-muted)', background: 'var(--bg-tertiary)',
-                  padding: '1.5rem', borderRadius: 'var(--radius-md)',
-                }}>
-                  <div style={{ color: 'var(--accent)', marginBottom: '0.5rem' }}>// Terminal access hint</div>
-                  <div>Type <strong style={{ color: 'var(--text-primary)' }}>sudo su</strong> anywhere on the page</div>
-                  <div>to unlock the <strong style={{ color: 'var(--text-primary)' }}>baakaa OS terminal</strong>.</div>
-                  <div style={{ marginTop: '0.5rem' }}>Inside: run <strong style={{ color: 'var(--text-primary)' }}>about system</strong> for terminal metadata.</div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Footer() {
-  return (
-    <footer style={{ borderTop: '1px solid var(--border)', padding: '2rem 0', background: 'var(--bg)' }}>
-      <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
-        <div style={{ color: 'var(--text-muted)', fontSize: '0.875rem' }}>
-          © 2026 Prajwal Chaudhary (baakaa). Built with React + FastAPI.
-        </div>
-        <div style={{ display: 'flex', gap: '1.5rem' }}>
-          {[
-            { label: 'GitHub', href: PROFILE.meta.github },
-            { label: 'Instagram', href: PROFILE.meta.instagram },
-            { label: 'Email', href: `mailto:${PROFILE.meta.email}` },
-          ].map(l => (
-            <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer"
-              style={{ color: 'var(--text-muted)', fontSize: '0.875rem', textDecoration: 'none', transition: 'color 150ms ease' }}
-              onMouseEnter={e => e.target.style.color = 'var(--text-primary)'}
-              onMouseLeave={e => e.target.style.color = 'var(--text-muted)'}
-            >
-              {l.label}
-            </a>
-          ))}
-        </div>
-        <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', opacity: 0.4 }}>
-          // root@baakaa — dual interface active
-        </div>
-      </div>
-    </footer>
-  )
+function getInitialPageIndex() {
+  const hash = window.location.hash.replace('#', '')
+  const idx = PAGES.findIndex((p) => p.id === hash)
+  return idx >= 0 ? idx : 0
 }
 
 export default function CleanLayout({ typedSoFar = '' }) {
-  return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg)' }}>
-      <Navbar />
-      <main>
-        <Hero typedSoFar={typedSoFar} />
-        <About />
-        <Skills />
-        <ProjectGlobe />
-        <CodePlayground />
-        <AboutSystem />
-        <section id="contact" className="section">
-          <div className="container">
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '3rem', alignItems: 'start' }}>
+  const [profile, setProfile] = useState(LOCAL_PROFILE)
+  const [apiOnline, setApiOnline] = useState(false)
+  const [activeSnippetIdx, setActiveSnippetIdx] = useState(0)
+  const [copied, setCopied] = useState(false)
+
+  const [pageIdx, setPageIdx] = useState(getInitialPageIndex)
+  const [turnState, setTurnState] = useState(null) // { fromIdx, direction, key }
+  const turnTimerRef = useRef(null)
+
+  useEffect(() => {
+    let active = true
+    axios
+      .get('/api/profile')
+      .then((res) => {
+        if (!active || !res.data?.meta) return
+        setProfile((prev) => ({
+          ...prev,
+          ...res.data,
+          roles: res.data.roles?.length ? res.data.roles : prev.roles,
+          skillCategories: res.data.skillCategories?.length
+            ? res.data.skillCategories
+            : prev.skillCategories,
+          labs: res.data.labs?.length ? res.data.labs : prev.labs,
+          codeSnippets: res.data.codeSnippets?.length
+            ? res.data.codeSnippets
+            : prev.codeSnippets,
+        }))
+        setApiOnline(true)
+      })
+      .catch(() => {
+        if (active) setApiOnline(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const goToPage = useCallback(
+    (nextIdx) => {
+      if (nextIdx < 0 || nextIdx >= PAGES.length || nextIdx === pageIdx) return
+      if (turnTimerRef.current) clearTimeout(turnTimerRef.current)
+
+      const direction = nextIdx > pageIdx ? 'forward' : 'backward'
+      setTurnState({ fromIdx: pageIdx, direction, key: Date.now() })
+      setPageIdx(nextIdx)
+      window.history.replaceState(null, '', `#${PAGES[nextIdx].id}`)
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+
+      turnTimerRef.current = setTimeout(() => {
+        setTurnState(null)
+        turnTimerRef.current = null
+      }, TURN_MS)
+    },
+    [pageIdx]
+  )
+
+  useEffect(() => () => clearTimeout(turnTimerRef.current), [])
+
+  // Keyboard navigation: Left/Right arrows turn pages
+  useEffect(() => {
+    const onKey = (e) => {
+      const tag = document.activeElement?.tagName
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return
+      if (e.key === 'ArrowRight') goToPage(pageIdx + 1)
+      if (e.key === 'ArrowLeft') goToPage(pageIdx - 1)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [pageIdx, goToPage])
+
+  const snippets = profile.codeSnippets || []
+  const activeSnippet = snippets[activeSnippetIdx] || snippets[0]
+
+  const copySnippet = async () => {
+    if (!activeSnippet) return
+    try {
+      await navigator.clipboard.writeText(activeSnippet.code)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1800)
+    } catch {
+      setCopied(false)
+    }
+  }
+
+  const renderPageContent = (idx) => {
+    switch (PAGES[idx].id) {
+      case 'front-page':
+        return (
+          <section className="paper-lead-grid">
+            <article className="paper-lead-main">
+              <span className="paper-tag">Lead Story · Special Edition</span>
+              <h2 className="paper-lead-headline">
+                {profile.meta.name} Builds Cross-Platform Systems &amp; Audits Fragile Networks
+              </h2>
+              <p className="paper-lead-deck">
+                {profile.meta.title} operating out of Itahari, shipping mobile marketplaces and
+                hardening campus-scale infrastructure.
+              </p>
+              <div className="paper-byline">
+                <span>By Staff Correspondent ({profile.meta.alias})</span>
+                <span>Dateline: Itahari, Nepal</span>
+                <span>Stack: MongoDB · Express · React · Node</span>
+              </div>
+              <p className="paper-lead-body paper-dropcap">{profile.about}</p>
+              <p className="paper-lead-body" style={{ fontSize: '0.96rem', marginBottom: '1.25rem' }}>
+                {profile.aboutSystem}
+              </p>
+              <div className="paper-actions">
+                <button
+                  type="button"
+                  onClick={() => goToPage(1)}
+                  className="press-btn press-btn-primary"
+                >
+                  Turn to Projects →
+                </button>
+                <button
+                  type="button"
+                  onClick={() => goToPage(5)}
+                  className="press-btn"
+                >
+                  Send Encrypted Letter
+                </button>
+                <a
+                  href={profile.meta.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="press-btn"
+                >
+                  GitHub Archive
+                </a>
+              </div>
+            </article>
+
+            <aside className="paper-sidebar" aria-label="Desk briefs">
+              <div className="paper-brief">
+                <span className="paper-tag">Edition Facts</span>
+                <table className="paper-fact-table">
+                  <tbody>
+                    <tr>
+                      <th>Alias</th>
+                      <td>{profile.meta.alias}</td>
+                    </tr>
+                    <tr>
+                      <th>Location</th>
+                      <td>{profile.meta.location}</td>
+                    </tr>
+                    <tr>
+                      <th>Experience</th>
+                      <td>{profile.meta.yearsExperience}+ years</td>
+                    </tr>
+                    <tr>
+                      <th>Architecture</th>
+                      <td>MERN Stack</td>
+                    </tr>
+                    <tr>
+                      <th>Secret Shell</th>
+                      <td>
+                        Type <code>sudo su</code>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              {(profile.roles || []).map((role) => (
+                <div className="paper-brief" key={role.id}>
+                  <span className="paper-tag">Desk Brief</span>
+                  <h3 className="paper-brief-title">{role.title}</h3>
+                  <p>{role.description}</p>
+                </div>
+              ))}
+            </aside>
+          </section>
+        )
+
+      case 'projects':
+        return (
+          <section>
+            <div className="paper-section-head">
+              <h2 className="paper-section-title">Featured Project Dispatches</h2>
+              <span className="paper-section-meta">
+                Section A · {profile.projects.length} Filed Reports
+              </span>
+            </div>
+            <div className="paper-articles-grid">
+              {profile.projects.map((proj) => (
+                <article className="paper-article" key={proj.id}>
+                  <div>
+                    <span className={`paper-status-stamp ${proj.status === 'Live' ? 'live' : ''}`}>
+                      {proj.status}
+                    </span>
+                  </div>
+                  <h3 className="paper-article-headline">{proj.title}</h3>
+                  <p className="paper-article-deck">{proj.subtitle}</p>
+                  <p className="paper-article-body">{proj.description}</p>
+                  <div className="paper-article-meta">
+                    <div>
+                      <strong>Impact:</strong> {proj.impact}
+                    </div>
+                    <div>
+                      <strong>Stack:</strong> {proj.tech.join(', ')}
+                    </div>
+                    <div>
+                      <strong>Node:</strong> <code>{proj.ip}</code> ·{' '}
+                      <a
+                        className="paper-inline-link"
+                        href={proj.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Source Repository
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )
+
+      case 'skills':
+        return (
+          <section>
+            <div className="paper-section-head">
+              <h2 className="paper-section-title">Capability Ledger &amp; Career Chronicle</h2>
+              <span className="paper-section-meta">Section B · Verified Index</span>
+            </div>
+            <div className="paper-two-col paper-two-col-ruled">
               <div>
-                <div className="section-label">Get In Touch</div>
-                <h2 className="display-lg" style={{ marginBottom: '1rem' }}>
-                  Let's build<br /><span className="gradient-text">something real</span>
-                </h2>
-                <p style={{ color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: '2rem', fontSize: '1.0625rem' }}>
-                  Messages are PGP-encrypted directly in your browser before transmission.
-                  No plaintext ever leaves your device.
+                {(profile.skillCategories || []).map((group) => (
+                  <div className="paper-skill-group" key={group.category}>
+                    <h3 className="paper-subhead">{group.label}</h3>
+                    {group.skills.map((skill) => (
+                      <div className="paper-skill-row" key={skill.name}>
+                        <span className="paper-skill-name">{skill.name}</span>
+                        <span className="paper-skill-val">{skill.level}%</span>
+                        <div className="paper-skill-track">
+                          <div className="paper-skill-fill" style={{ width: `${skill.level}%` }} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+
+              <div>
+                <h3 className="paper-subhead">Experience Log</h3>
+                {profile.experience.map((exp) => (
+                  <div className="paper-entry" key={`${exp.company}-${exp.period}`}>
+                    <div className="paper-entry-top">
+                      <h4 className="paper-entry-title">{exp.role}</h4>
+                      <span className="paper-entry-period">{exp.period}</span>
+                    </div>
+                    <div className="paper-entry-sub">{exp.company}</div>
+                    <p>{exp.description}</p>
+                  </div>
+                ))}
+
+                <h3 className="paper-subhead" style={{ marginTop: '1.75rem' }}>
+                  Education Record
+                </h3>
+                {profile.education.map((edu) => (
+                  <div className="paper-entry" key={`${edu.institution}-${edu.year}`}>
+                    <div className="paper-entry-top">
+                      <h4 className="paper-entry-title">{edu.degree}</h4>
+                      <span className="paper-entry-period">{edu.year}</span>
+                    </div>
+                    <div className="paper-entry-sub">
+                      {edu.institution}, {edu.location}
+                    </div>
+                    <p>Status: {edu.status}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )
+
+      case 'labs':
+        return (
+          <section>
+            <div className="paper-section-head">
+              <h2 className="paper-section-title">Security Lab Dispatches</h2>
+              <span className="paper-section-meta">Section C · Research &amp; CTF Archive</span>
+            </div>
+            <div className="paper-labs-grid">
+              {(profile.labs || []).map((lab) => (
+                <article className="paper-lab-card" key={lab.id}>
+                  <span className="paper-tag">
+                    {lab.category} · {lab.classification}
+                  </span>
+                  <h3>{lab.title}</h3>
+                  <p>{lab.summary}</p>
+                  <div className="paper-lab-outcome">
+                    <strong>Outcome:</strong> {lab.outcome}
+                    <br />
+                    <span style={{ color: 'var(--ink-muted)' }}>
+                      Tools: {lab.tools.join(', ')}
+                    </span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )
+
+      case 'code-press':
+        return (
+          <section>
+            <div className="paper-section-head">
+              <h2 className="paper-section-title">Code Press Clippings</h2>
+              <span className="paper-section-meta">Section D · Selected Excerpts</span>
+            </div>
+            {activeSnippet && (
+              <>
+                <div className="paper-code-tabs" role="tablist" aria-label="Code clippings">
+                  {snippets.map((snip, idx) => (
+                    <button
+                      key={snip.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={idx === activeSnippetIdx}
+                      className={`paper-code-tab ${idx === activeSnippetIdx ? 'active' : ''}`}
+                      onClick={() => {
+                        setActiveSnippetIdx(idx)
+                        setCopied(false)
+                      }}
+                    >
+                      {snip.title}
+                    </button>
+                  ))}
+                </div>
+                <div className="paper-code-box">
+                  <div className="paper-code-head">
+                    <span>
+                      {activeSnippet.title} ({activeSnippet.language}) — {activeSnippet.description}
+                    </span>
+                    <button
+                      type="button"
+                      className="press-btn"
+                      style={{
+                        color: '#f3ede0',
+                        borderColor: 'rgba(243,237,224,0.35)',
+                        minHeight: 32,
+                        padding: '0.25rem 0.7rem',
+                      }}
+                      onClick={copySnippet}
+                    >
+                      {copied ? 'Copied' : 'Copy'}
+                    </button>
+                  </div>
+                  <pre>
+                    <code>{activeSnippet.code}</code>
+                  </pre>
+                </div>
+              </>
+            )}
+          </section>
+        )
+
+      case 'contact':
+        return (
+          <section>
+            <div className="paper-section-head">
+              <h2 className="paper-section-title">Letters to the Editor &amp; Bulletin</h2>
+              <span className="paper-section-meta">Section E · Encrypted Correspondence</span>
+            </div>
+            <div className="paper-two-col">
+              <div>
+                <p style={{ margin: '0 0 1.25rem', fontSize: '0.96rem', color: 'var(--ink-soft)' }}>
+                  Messages are PGP-encrypted in your browser before being filed through the Express
+                  &amp; MongoDB API.
                 </p>
                 <ContactForm />
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                <div>
-                  <div className="section-label">Resume</div>
-                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', fontWeight: 700, marginBottom: '0.75rem' }}>
-                    CVE Security Advisory
-                  </h3>
-                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.9375rem', lineHeight: 1.7, marginBottom: '1.5rem' }}>
-                    Not a PDF. A Mitre CVE-formatted security disclosure — skills as exploit payloads,
-                    projects as proof of concept, institution as validation.
-                  </p>
-                </div>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                 <CVEDownload />
-                <div className="card" style={{ padding: '1.5rem' }}>
-                  <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '1rem' }}>Direct channels</div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                    {[
-                      { label: PROFILE.meta.github.replace('https://', ''), href: PROFILE.meta.github, icon: '⌨' },
-                      { label: 'instagram.com/_____baakaa_/', href: PROFILE.meta.instagram, icon: '📸' },
-                      { label: PROFILE.meta.email, href: `mailto:${PROFILE.meta.email}`, icon: '✉' },
-                    ].map(l => (
-                      <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer"
-                        style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: 'var(--text-secondary)', textDecoration: 'none', fontSize: '0.875rem', transition: 'color 150ms ease', wordBreak: 'break-all' }}
-                        onMouseEnter={e => e.currentTarget.style.color = 'var(--accent)'}
-                        onMouseLeave={e => e.currentTarget.style.color = 'var(--text-secondary)'}
-                      >
-                        <span style={{ fontSize: '1rem', flexShrink: 0 }}>{l.icon}</span>{l.label}
-                      </a>
-                    ))}
+                <div className="paper-advisory-box" style={{ padding: '1.25rem 1.5rem' }}>
+                  <div className="paper-subhead" style={{ marginBottom: '0.5rem' }}>
+                    Direct Wire Channels
                   </div>
+                  <table className="paper-fact-table">
+                    <tbody>
+                      <tr>
+                        <th>GitHub</th>
+                        <td>
+                          <a
+                            className="paper-inline-link"
+                            href={profile.meta.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {profile.meta.github.replace('https://', '')}
+                          </a>
+                        </td>
+                      </tr>
+                      <tr>
+                        <th>Instagram</th>
+                        <td>
+                          <a
+                            className="paper-inline-link"
+                            href={profile.meta.instagram}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            @_____baakaa_
+                          </a>
+                        </td>
+                      </tr>
+                      <tr>
+                        <th>Email</th>
+                        <td>
+                          <a className="paper-inline-link" href={`mailto:${profile.meta.email}`}>
+                            {profile.meta.email}
+                          </a>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
               </div>
             </div>
+          </section>
+        )
+
+      default:
+        return null
+    }
+  }
+
+  const prevPage = pageIdx > 0 ? PAGES[pageIdx - 1] : null
+  const nextPage = pageIdx < PAGES.length - 1 ? PAGES[pageIdx + 1] : null
+
+  return (
+    <div className="paper-page">
+      <div className="paper-sheet">
+        {/* Top utility bar */}
+        <div className="paper-utility">
+          <div className="paper-utility-group">
+            <span>{TODAY_LABEL}</span>
+            <span>{profile.meta.location}</span>
           </div>
-        </section>
-      </main>
-      <Footer />
+          <div className="paper-utility-group">
+            <span>
+              <span className={`paper-status-dot ${apiOnline ? '' : 'offline'}`} />
+              {apiOnline ? 'MERN Press Live' : 'Static Edition (API offline)'}
+            </span>
+            <span>{PAGES[pageIdx].section}</span>
+            {typedSoFar && <span className="paper-sudo-echo">&gt; {typedSoFar}_</span>}
+          </div>
+        </div>
+
+        {/* Masthead */}
+        <header className="paper-masthead">
+          <div className="paper-masthead-kicker">
+            Independent Engineering &amp; Security Dispatch · Est. 2023
+          </div>
+          <h1
+            className="paper-masthead-title"
+            style={{ cursor: 'pointer' }}
+            onClick={() => goToPage(0)}
+          >
+            The Baakaa Chronicle
+          </h1>
+          <p className="paper-masthead-sub">{profile.meta.tagline}</p>
+        </header>
+
+        {/* Page navigation strip */}
+        <nav className="paper-nav" aria-label="Edition pages">
+          {PAGES.map((p, idx) => (
+            <button
+              key={p.id}
+              type="button"
+              className={idx === pageIdx ? 'active' : ''}
+              aria-current={idx === pageIdx ? 'page' : undefined}
+              onClick={() => goToPage(idx)}
+            >
+              {p.label}
+            </button>
+          ))}
+        </nav>
+
+        {/* 3D Book Page-Turn Stage */}
+        <main className="paper-book-stage">
+          <div
+            key={`under-${pageIdx}`}
+            className={`paper-leaf paper-leaf-under ${turnState ? 'turning-in' : ''}`}
+          >
+            {renderPageContent(pageIdx)}
+          </div>
+
+          {turnState && (
+            <div
+              key={`turn-${turnState.key}`}
+              className={`paper-leaf paper-leaf-turn ${turnState.direction}`}
+              aria-hidden="true"
+            >
+              {renderPageContent(turnState.fromIdx)}
+            </div>
+          )}
+        </main>
+
+        {/* Previous / Next Page Turner */}
+        <div className="paper-pager" aria-label="Turn pages">
+          <button
+            type="button"
+            className="paper-pager-btn paper-pager-left"
+            disabled={!prevPage}
+            onClick={() => goToPage(pageIdx - 1)}
+          >
+            ← {prevPage ? prevPage.label : 'Start'}
+          </button>
+          <span className="paper-pager-folio">
+            Page {pageIdx + 1} of {PAGES.length}
+          </span>
+          <button
+            type="button"
+            className="paper-pager-btn paper-pager-right"
+            disabled={!nextPage}
+            onClick={() => goToPage(pageIdx + 1)}
+          >
+            {nextPage ? nextPage.label : 'End'} →
+          </button>
+        </div>
+
+        {/* Colophon */}
+        <footer className="paper-colophon">
+          <div>
+            &copy; 2026 The Baakaa Chronicle · {profile.meta.name} · Built on the MERN stack.
+          </div>
+          <div className="paper-colophon-links">
+            <a href={profile.meta.github} target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+            <a href={profile.meta.instagram} target="_blank" rel="noopener noreferrer">
+              Instagram
+            </a>
+            <a href={`mailto:${profile.meta.email}`}>Email</a>
+          </div>
+          <div>Hint: arrow keys turn pages · type <code>sudo su</code></div>
+        </footer>
+      </div>
     </div>
   )
 }

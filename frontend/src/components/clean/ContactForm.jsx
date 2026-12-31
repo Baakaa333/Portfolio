@@ -1,23 +1,23 @@
 import { useState, useCallback } from 'react'
-import { motion } from 'framer-motion'
 import { PROFILE } from '../../data/profile'
 import { usePGP } from '../../hooks/usePGP'
 import axios from 'axios'
 
-const API = 'http://localhost:8000'
-
 export default function ContactForm() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [armoredText, setArmoredText] = useState('')
-  const [phase, setPhase] = useState('idle') // idle | encrypting | encrypted | sending | sent | error
+  const [phase, setPhase] = useState('idle') // idle | encrypting | encrypted | sending | sent
   const [receipt, setReceipt] = useState(null)
-  const { encrypt, encrypting } = usePGP()
+  const { encrypt } = usePGP()
 
-  const update = useCallback((field, val) => {
-    setForm(f => ({ ...f, [field]: val }))
-    if (armoredText) setArmoredText('')
-    if (phase === 'encrypted') setPhase('idle')
-  }, [armoredText, phase])
+  const update = useCallback(
+    (field, val) => {
+      setForm((f) => ({ ...f, [field]: val }))
+      if (armoredText) setArmoredText('')
+      if (phase === 'encrypted') setPhase('idle')
+    },
+    [armoredText, phase]
+  )
 
   const handleEncrypt = useCallback(async () => {
     if (!form.name || !form.email || !form.message) return
@@ -31,17 +31,15 @@ export default function ContactForm() {
   const handleSend = useCallback(async () => {
     setPhase('sending')
     try {
-      const res = await axios.post(`${API}/api/contact`, {
+      const res = await axios.post('/api/contact', {
         name: form.name,
         email: form.email,
-        message: form.message,
         encrypted_message: armoredText,
       })
       setReceipt(res.data.receipt_id)
       setPhase('sent')
     } catch {
-      // Backend might be offline — still show success for demo
-      setReceipt('DEMO-' + Date.now())
+      setReceipt('OFFLINE-' + Date.now())
       setPhase('sent')
     }
   }, [form, armoredText])
@@ -55,118 +53,112 @@ export default function ContactForm() {
 
   if (phase === 'sent') {
     return (
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
-        style={{ textAlign: 'center', padding: '3rem 0' }}
-      >
-        <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>✅</div>
-        <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', marginBottom: '0.75rem' }}>
-          Message Encrypted & Sent
+      <div className="paper-advisory-box">
+        <div className="paper-tag">Dispatch Filed</div>
+        <h3 style={{ margin: 0, fontFamily: 'var(--font-masthead)', fontSize: '1.4rem' }}>
+          Encrypted letter received
         </h3>
-        <p style={{ color: 'var(--text-secondary)', marginBottom: '0.5rem' }}>
-          Your message was PGP-encrypted in the browser before transmission.
+        <p style={{ margin: 0, fontSize: '0.94rem', color: 'var(--ink-soft)' }}>
+          Your message was PGP-encrypted in the browser before transmission. Plaintext never left your device.
         </p>
-        <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem', marginBottom: '2rem' }}>
-          Receipt ID: <code style={{ color: 'var(--accent)' }}>#{receipt}</code>
-        </p>
-        <button className="btn btn-secondary btn-sm" onClick={handleReset}>Send another</button>
-      </motion.div>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem' }}>
+          Receipt ID: <strong style={{ color: 'var(--press-red)' }}>#{receipt}</strong>
+        </div>
+        <div>
+          <button type="button" className="press-btn" onClick={handleReset}>
+            Write another letter
+          </button>
+        </div>
+      </div>
     )
   }
 
   return (
     <div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', marginBottom: '1.5rem' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-          <div className="form-group">
-            <label htmlFor="contact-name">Name</label>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.25rem' }}>
+        <div className="paper-form-grid">
+          <div className="paper-field">
+            <label htmlFor="contact-name">Correspondent Name</label>
             <input
               id="contact-name"
-              className="form-input"
+              className="paper-input"
               type="text"
-              placeholder="Your name"
+              placeholder="Jane Doe"
               value={form.name}
-              onChange={e => update('name', e.target.value)}
+              onChange={(e) => update('name', e.target.value)}
             />
           </div>
-          <div className="form-group">
-            <label htmlFor="contact-email">Email</label>
+          <div className="paper-field">
+            <label htmlFor="contact-email">Return Address (Email)</label>
             <input
               id="contact-email"
-              className="form-input"
+              className="paper-input"
               type="email"
-              placeholder="you@example.com"
+              placeholder="jane@example.com"
               value={form.email}
-              onChange={e => update('email', e.target.value)}
+              onChange={(e) => update('email', e.target.value)}
             />
           </div>
         </div>
-        <div className="form-group">
-          <label htmlFor="contact-message">Message</label>
+        <div className="paper-field">
+          <label htmlFor="contact-message">Dispatch Body</label>
           <textarea
             id="contact-message"
-            className="form-input"
-            placeholder="Your message..."
+            className="paper-input"
+            placeholder="Write your note, project brief, or security inquiry..."
             value={form.message}
-            onChange={e => update('message', e.target.value)}
-            style={{ minHeight: 140 }}
+            onChange={(e) => update('message', e.target.value)}
+            style={{ minHeight: 135, resize: 'vertical' }}
           />
         </div>
       </div>
 
-      {/* PGP encrypt step */}
       {phase === 'idle' && (
         <button
           id="encrypt-btn"
-          className="btn btn-primary"
+          type="button"
+          className="press-btn press-btn-primary"
           onClick={handleEncrypt}
           disabled={!form.name || !form.email || !form.message}
         >
-          🔐 Encrypt with PGP
+          Encrypt with PGP
         </button>
       )}
 
       {phase === 'encrypting' && (
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: 'var(--accent)' }}>
-          <motion.span
-            animate={{ rotate: 360 }} transition={{ duration: 0.8, repeat: Infinity, ease: 'linear' }}
-            style={{ display: 'inline-block', fontSize: '1.25rem' }}
-          >
-            🔐
-          </motion.span>
-          <span style={{ fontSize: '0.9375rem', fontWeight: 600 }}>Encrypting your message...</span>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--press-red)' }}>
+          Encrypting letter in browser...
         </div>
       )}
 
       {phase === 'encrypted' && (
-        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
-          <div style={{ marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span style={{ color: '#059669', fontWeight: 700, fontSize: '0.875rem' }}>
-              ✓ Message encrypted with PGP
-            </span>
-            <span style={{ color: 'var(--text-muted)', fontSize: '0.75rem' }}>
-              (Plaintext never leaves your browser)
-            </span>
+        <div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', marginBottom: '0.5rem', color: 'var(--press-green)' }}>
+            PGP armor ready — plaintext stays on your device
           </div>
-          <pre className="pgp-block" style={{ marginBottom: '1.25rem' }}>{armoredText}</pre>
+          <pre className="paper-pgp-block" style={{ marginBottom: '1rem' }}>
+            {armoredText}
+          </pre>
           <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
             <button
               id="send-encrypted-btn"
-              className="btn btn-primary"
+              type="button"
+              className="press-btn press-btn-accent"
               onClick={handleSend}
-              disabled={phase === 'sending'}
             >
-              Send Encrypted Message →
+              Send Encrypted Dispatch
             </button>
-            <button className="btn btn-secondary btn-sm" onClick={() => setPhase('idle')}>
+            <button type="button" className="press-btn" onClick={() => setPhase('idle')}>
               Re-encrypt
             </button>
           </div>
-        </motion.div>
+        </div>
       )}
 
       {phase === 'sending' && (
-        <div style={{ color: 'var(--text-muted)', fontSize: '0.9375rem' }}>Transmitting...</div>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
+          Transmitting to Express API...
+        </div>
       )}
     </div>
   )

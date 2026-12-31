@@ -41,16 +41,16 @@ export const PROFILE = {
   ],
 
   about:
-    "I'm Prajwal Chaudhary — alias baakaa. Flutter developer and ethical hacker currently " +
+    "I am Prajwal Chaudhary — alias baakaa. Flutter developer and ethical hacker currently " +
     "pursuing a Bachelor's in BIT at Itahari International College. I dropped out of London " +
     "Metropolitan University to bet on building real systems. I ship mobile apps, harden networks, " +
     "and automate workflows. When I'm not building, I'm breaking — ethically.",
 
   aboutSystem:
-    "This portfolio is a dual-interface custom-engineered platform. It was designed " +
-    "and developed by 'baakaa' to craft a bulletproof low-level frontend skin over " +
-    "a Python FastAPI pipeline. One canonical data source powers both the Clean UI and the Terminal — " +
-    "update once, both views reflect instantly. Stack: React JSX + Python FastAPI + Three.js + OpenPGP.js.",
+    "This portfolio is a dual-interface MERN-stack platform engineered by 'baakaa'. " +
+    "A broadsheet newspaper front page sits alongside a hidden interactive terminal over " +
+    "a Node.js, Express, and MongoDB API. One canonical profile document powers both views. " +
+    "Stack: MongoDB + Express + React + Node.js + Three.js + OpenPGP.js.",
 
   education: [
     {
@@ -180,7 +180,7 @@ export const PROFILE = {
         "This very portfolio — a dual-interface custom-engineered web application featuring " +
         "a baakaa OS bootloader, interactive CLI terminal, automated View Mode dashboard, " +
         "ASCII globe, 3D Three.js project globe, PGP contact form, and CVE-style resume download.",
-      tech: ["React JSX", "Python FastAPI", "Three.js", "OpenPGP.js", "Framer Motion"],
+      tech: ["MongoDB", "Express", "React", "Node.js", "OpenPGP.js"],
       status: "Live",
       impact: "You're looking at it.",
       ip: "127.0.0.1",

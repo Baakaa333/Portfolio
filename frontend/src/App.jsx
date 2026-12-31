@@ -75,7 +75,7 @@ export default function App() {
       <Route
         path="*"
         element={
-          <div style={{ position: 'relative', width: '100vw', minHeight: '100vh' }}>
+          <div style={{ position: 'relative', width: '100%', minHeight: '100vh' }}>
             {/* Glitch transition */}
             {mode === 'glitching' && <GlitchOverlay />}
 
