@@ -58,7 +58,42 @@ const DOSSIERS = {
     previewLabel: 'The Baakaa · Live Portfolio Preview (hover for color)',
     previewNote: 'Broadsheet newspaper front page paired with a hidden keyboard-unlocked (sudo su) neofetch terminal over Node.js & Express.',
   },
+  proj_004: {
+    archTitle: 'Table Reservation & Discovery Flow',
+    nodes: ['Diner Web UI', 'Reservation API', 'Menu & Slots DB', 'Staff Queue View'],
+    fixes: [
+      { before: 'Phone-only manual table booking', after: 'Structured online slot booking flow' },
+      { before: 'Outdated static PDF venue menus', after: 'Responsive digital menu browsing' },
+      { before: 'Double-booked peak-hour tables', after: 'Validated slot availability checks' },
+    ],
+    previewLabel: 'MeroTable · Restaurant Preview (hover for color)',
+    previewNote: 'Local restaurant discovery and instant table reservation workflow built for mobile and desktop diners.',
+  },
+  proj_005: {
+    archTitle: 'Offline-Ready Billing & PDF Pipeline',
+    nodes: ['Flutter App / Web', 'Invoice Calculator', 'Client Ledger', 'PDF Export Engine'],
+    fixes: [
+      { before: 'Manual spreadsheet totals & tax math', after: 'Automated itemized invoice calculation' },
+      { before: 'Inconsistent Word/handwritten bills', after: 'Clean standardized PDF receipt output' },
+      { before: 'Lost billing records on device switch', after: 'Structured client & invoice archive' },
+    ],
+    previewLabel: 'Invoice Maker · Billing Preview (hover for color)',
+    previewNote: 'Cross-platform invoicing toolkit with companion web landing for fast billing and PDF sharing.',
+  },
+  proj_006: {
+    archTitle: 'Garment Manufacturing ERP Flow',
+    nodes: ['Raw Fabric Intake', 'Cutting & Stitching', 'QC Inspection', 'Dispatch Ledger'],
+    fixes: [
+      { before: 'Paper ledgers causing stock mismatches', after: 'Centralized ERP inventory tracking' },
+      { before: 'Zero visibility on batch progress', after: 'Stage-by-stage order workflow tracking' },
+      { before: 'Delayed dispatch reconciliations', after: 'Automated order & stock status rollups' },
+    ],
+    previewLabel: 'Garment Flow ERP · Operations Preview (hover for color)',
+    previewNote: 'End-to-end production, batch tracking, and stock control tailored for garment manufacturing teams.',
+  },
 }
+
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']
 
 function getInitialPageIndex() {
   const hash = window.location.hash.replace('#', '')
@@ -302,60 +337,107 @@ export default function CleanLayout({ typedSoFar = '' }) {
 
       case 'projects':
         return (
-          <section>
-            <div className="paper-section-head">
-              <h2 className="paper-section-title">Featured Project Dispatches</h2>
-              <span className="paper-section-meta">
-                {profile.projects.length} Filed Reports
-              </span>
+          <section className="inv-page">
+            <div className="inv-mast">
+              <h2 className="inv-mast-title">
+                Special Investigation: Featured Project Dispatches
+              </h2>
+              <p className="inv-mast-deck">
+                A Comprehensive Audit of Full-Stack Architecture, Hardened Infrastructure, and Open-Source Builds
+              </p>
             </div>
-            <div className="paper-articles-grid">
-              {profile.projects.map((proj) => (
-                <article
-                  className="paper-article paper-article-interactive"
-                  key={proj.id}
-                  onClick={() => setOpenProject(proj)}
-                >
-                  <div>
-                    <span className={`paper-status-stamp ${proj.status === 'Live' ? 'live' : ''}`}>
-                      {proj.status}
-                    </span>
-                  </div>
-                  <h3 className="paper-article-headline">{proj.title}</h3>
-                  <p className="paper-article-deck">{proj.subtitle}</p>
-                  <p className="paper-article-body">{proj.description}</p>
-                  <button
-                    type="button"
-                    className="paper-report-btn"
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      setOpenProject(proj)
-                    }}
-                  >
-                    Read Full Report →
-                  </button>
-                  <div className="paper-article-meta">
-                    <div>
-                      <strong>Impact:</strong> {proj.impact}
-                    </div>
-                    <div>
-                      <strong>Stack:</strong> {proj.tech.join(', ')}
-                    </div>
-                    <div>
-                      <strong>Node:</strong> <code>{proj.ip}</code> ·{' '}
-                      <a
-                        className="paper-inline-link"
-                        href={proj.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
+
+            <div className="inv-list">
+              {profile.projects.map((proj, i) => {
+                const dossier = DOSSIERS[proj.id] || DOSSIERS.proj_003
+                const roman = ROMAN[i] || String(i + 1)
+                const shortRepo = proj.github.replace('https://', '')
+                return (
+                  <article className="inv-story" key={proj.id}>
+                    <h3
+                      className="inv-headline"
+                      onClick={() => setOpenProject(proj)}
+                    >
+                      {roman}. {proj.title}: {proj.headline || proj.subtitle}
+                    </h3>
+                    <p className="inv-deck">{proj.subtitle}</p>
+
+                    <div className="inv-body-grid">
+                      {/* Left figure frame */}
+                      <figure
+                        className="inv-figure"
+                        onClick={() => setOpenProject(proj)}
+                        title="Open full project evidence board"
                       >
-                        Source Repository
-                      </a>
+                        <div className="inv-figure-art">
+                          <div className="inv-fig-top">
+                            <span>NODE {proj.ip}</span>
+                            <span>{proj.status}</span>
+                          </div>
+                          <div className="inv-fig-flow">
+                            {dossier.nodes.map((node, ni) => (
+                              <span className="inv-fig-node" key={node}>
+                                {ni + 1}. {node}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                        <figcaption className="inv-fig-caption">
+                          Fig {i + 1}. {dossier.archTitle} — click to inspect full dossier.
+                        </figcaption>
+                      </figure>
+
+                      {/* Right byline, multi-column copy & spec matrix */}
+                      <div className="inv-right">
+                        <div className="inv-byline">
+                          Reported by {profile.meta.name} — {proj.roleLabel || 'Engineer'}
+                        </div>
+                        <p className="inv-prose">
+                          <strong>ITAHARI —</strong> {proj.description}
+                        </p>
+
+                        <div className="inv-matrix">
+                          <div className="inv-matrix-head">
+                            Technical Dispatch &amp; Specifications
+                          </div>
+                          <ul className="inv-matrix-list">
+                            <li>
+                              <strong>Architecture:</strong> {proj.tech.join(', ')}
+                            </li>
+                            <li>
+                              <strong>Impact:</strong> {proj.impact}
+                            </li>
+                            <li>
+                              <strong>Status:</strong> {proj.status} · <strong>Node:</strong> <code>{proj.ip}</code>
+                            </li>
+                            <li>
+                              <strong>Source:</strong>{' '}
+                              <a
+                                className="paper-inline-link"
+                                href={proj.github}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                {shortRepo}
+                              </a>
+                            </li>
+                          </ul>
+                        </div>
+
+                        <div className="inv-actions">
+                          <button
+                            type="button"
+                            className="paper-report-btn"
+                            onClick={() => setOpenProject(proj)}
+                          >
+                            Read Full Report →
+                          </button>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                )
+              })}
             </div>
           </section>
         )
