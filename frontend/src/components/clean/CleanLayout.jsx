@@ -738,7 +738,7 @@ export default function CleanLayout({ typedSoFar = '' }) {
             className="dossier-backdrop"
             role="dialog"
             aria-modal="true"
-            aria-label={`${openProject.title} case file`}
+            aria-label={`${openProject.title} project report`}
             onClick={() => setOpenProject(null)}
           >
             <div className="dossier-board" onClick={(e) => e.stopPropagation()}>
@@ -755,7 +755,7 @@ export default function CleanLayout({ typedSoFar = '' }) {
                   Evidence Board · Node {openProject.ip} · {openProject.status}
                 </span>
                 <button type="button" className="dossier-close" onClick={() => setOpenProject(null)}>
-                  Close Case ×
+                  Close Project ×
                 </button>
               </div>
 
@@ -765,7 +765,7 @@ export default function CleanLayout({ typedSoFar = '' }) {
                   <span className="case-clip" aria-hidden="true" />
                   <span className="case-stamp">{openProject.status === 'Live' ? 'VERIFIED' : openProject.status}</span>
 
-                  <div className="case-code">CASE {caseNum}</div>
+                  <div className="case-code">PROJECT {caseNum}</div>
                   <h2 className="case-title">{openProject.title}</h2>
                   <div className="case-sub">{openProject.subtitle}</div>
                   <p className="case-desc">{openProject.description}</p>
