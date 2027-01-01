@@ -24,6 +24,42 @@ const PAGES = [
 
 const SINGLE_TURN_MS = 680
 
+const DOSSIERS = {
+  proj_001: {
+    archTitle: 'Multi-Vendor Auth & Order Flow',
+    nodes: ['Vendor / Buyer App', 'API Auth & RBAC', 'Order Pipeline', 'Hardened MySQL'],
+    fixes: [
+      { before: 'Shared vendor session tokens', after: 'Scoped JWT + role-based route guards' },
+      { before: 'Unvalidated menu payload uploads', after: 'Strict schema checks before DB write' },
+      { before: 'Heavy assets stalling 3G connections', after: 'Compact cached payloads for low bandwidth' },
+    ],
+    previewLabel: 'Khaja Ghar · Marketplace Preview (hover for color)',
+    previewNote: 'Mobile-first vendor onboarding, live order queue, and digital menu catalog optimized for Nepali bandwidth conditions.',
+  },
+  proj_002: {
+    archTitle: 'Campus VLAN & Hardening Topology',
+    nodes: ['1,100+ Nodes', 'VLAN 10 / 20 / 30', 'Firewall + QoS', 'SIEM Collector'],
+    fixes: [
+      { before: 'Flat LAN exposing staff & student traffic', after: 'Segmented VLANs with strict ACL rules' },
+      { before: 'Unthrottled peer-to-peer congestion', after: 'QoS bandwidth shaping per subnet' },
+      { before: 'Exposed SNMP & open admin ports', after: 'Hardened services + centralized log alerts' },
+    ],
+    previewLabel: 'Campus Net Plan · Topology Preview (hover for color)',
+    previewNote: 'Designed wireless coverage, firewall ruleset audits, and tiered CVSS remediation roadmap across 1,100+ active endpoints.',
+  },
+  proj_003: {
+    archTitle: 'Dual-Interface MERN & Security Flow',
+    nodes: ['React + PGP Client', 'Express + Honeypot', 'MongoDB / Fallback', 'CVE Advisory Engine'],
+    fixes: [
+      { before: 'Plaintext contact messages on server', after: 'Browser-side OpenPGP armor before POST' },
+      { before: 'Unchecked scanner hits (/admin, /.env)', after: '403 honeypot guard logging intruder info' },
+      { before: 'Static Python-only deployment', after: 'Unified MERN stack with in-memory fallback' },
+    ],
+    previewLabel: 'The Baakaa · Live Portfolio Preview (hover for color)',
+    previewNote: 'Broadsheet newspaper front page paired with a hidden keyboard-unlocked (sudo su) neofetch terminal over Node.js & Express.',
+  },
+}
+
 function getInitialPageIndex() {
   const hash = window.location.hash.replace('#', '')
   const idx = PAGES.findIndex((p) => p.id === hash)
@@ -35,6 +71,7 @@ export default function CleanLayout({ typedSoFar = '' }) {
   const [apiOnline, setApiOnline] = useState(false)
   const [activeSnippetIdx, setActiveSnippetIdx] = useState(0)
   const [copied, setCopied] = useState(false)
+  const [openProject, setOpenProject] = useState(null)
 
   const [pageIdx, setPageIdx] = useState(getInitialPageIndex)
   const [turnState, setTurnState] = useState(null) // { fromIdx, direction, key }
@@ -93,6 +130,11 @@ export default function CleanLayout({ typedSoFar = '' }) {
 
   useEffect(() => {
     const onKey = (e) => {
+      if (e.key === 'Escape' && openProject) {
+        setOpenProject(null)
+        return
+      }
+      if (openProject) return
       const tag = document.activeElement?.tagName
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return
       if (e.key === 'ArrowRight') goToPage(pageIdx + 1)
@@ -100,7 +142,7 @@ export default function CleanLayout({ typedSoFar = '' }) {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [pageIdx, goToPage])
+  }, [pageIdx, goToPage, openProject])
 
   const snippets = profile.codeSnippets || []
   const activeSnippet = snippets[activeSnippetIdx] || snippets[0]
@@ -269,7 +311,11 @@ export default function CleanLayout({ typedSoFar = '' }) {
             </div>
             <div className="paper-articles-grid">
               {profile.projects.map((proj) => (
-                <article className="paper-article" key={proj.id}>
+                <article
+                  className="paper-article paper-article-interactive"
+                  key={proj.id}
+                  onClick={() => setOpenProject(proj)}
+                >
                   <div>
                     <span className={`paper-status-stamp ${proj.status === 'Live' ? 'live' : ''}`}>
                       {proj.status}
@@ -278,6 +324,16 @@ export default function CleanLayout({ typedSoFar = '' }) {
                   <h3 className="paper-article-headline">{proj.title}</h3>
                   <p className="paper-article-deck">{proj.subtitle}</p>
                   <p className="paper-article-body">{proj.description}</p>
+                  <button
+                    type="button"
+                    className="paper-report-btn"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      setOpenProject(proj)
+                    }}
+                  >
+                    Read Full Report →
+                  </button>
                   <div className="paper-article-meta">
                     <div>
                       <strong>Impact:</strong> {proj.impact}
@@ -292,6 +348,7 @@ export default function CleanLayout({ typedSoFar = '' }) {
                         href={proj.github}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
                       >
                         Source Repository
                       </a>
@@ -672,6 +729,123 @@ export default function CleanLayout({ typedSoFar = '' }) {
           </>
         )}
       </div>
+
+      {openProject && (() => {
+        const dossier = DOSSIERS[openProject.id] || DOSSIERS.proj_003
+        return (
+          <div
+            className="dossier-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${openProject.title} dossier`}
+            onClick={() => setOpenProject(null)}
+          >
+            <div className="dossier-modal" onClick={(e) => e.stopPropagation()}>
+              <div className="dossier-head">
+                <div>
+                  <span className="paper-tag">Dossier Clipping · {openProject.ip} · {openProject.status}</span>
+                  <h2 style={{ margin: '0.1rem 0 0.25rem', fontFamily: 'var(--font-masthead)', fontSize: '1.85rem', lineHeight: 1.1 }}>
+                    {openProject.title}
+                  </h2>
+                  <div style={{ fontStyle: 'italic', color: 'var(--accent-ochre)', fontSize: '0.96rem' }}>
+                    {openProject.subtitle}
+                  </div>
+                </div>
+                <button type="button" className="dossier-close" onClick={() => setOpenProject(null)}>
+                  Close ×
+                </button>
+              </div>
+
+              <p style={{ margin: '0 0 0.75rem', fontSize: '0.95rem', lineHeight: 1.65, color: 'var(--ink-soft)' }}>
+                {openProject.description}
+              </p>
+
+              {/* Architecture / Threat Model */}
+              <div className="dossier-section">
+                <div className="paper-subhead">Architecture &amp; Threat Model — {dossier.archTitle}</div>
+                <div className="dossier-diagram">
+                  <svg viewBox="0 0 640 96" aria-label={dossier.archTitle}>
+                    {dossier.nodes.map((label, i) => {
+                      const x = 8 + i * 160
+                      return (
+                        <g key={label}>
+                          <rect
+                            x={x}
+                            y={18}
+                            width={136}
+                            height={56}
+                            rx={3}
+                            fill="#efe4ce"
+                            stroke="#2a2420"
+                            strokeWidth="2"
+                          />
+                          <text
+                            x={x + 68}
+                            y={50}
+                            textAnchor="middle"
+                            fill="#2a2420"
+                            fontSize="11"
+                            fontFamily="IBM Plex Mono, monospace"
+                            fontWeight="600"
+                          >
+                            {label}
+                          </text>
+                          {i < dossier.nodes.length - 1 && (
+                            <g stroke="#8c3024" strokeWidth="2">
+                              <line x1={x + 136} y1={46} x2={x + 157} y2={46} />
+                              <polyline points={`${x + 151},41 ${x + 158},46 ${x + 151},51`} fill="none" />
+                            </g>
+                          )}
+                        </g>
+                      )
+                    })}
+                  </svg>
+                </div>
+              </div>
+
+              {/* Challenge & Fix */}
+              <div className="dossier-section">
+                <div className="paper-subhead">Challenge &amp; Fix (Vulnerability → Hardening)</div>
+                <ul className="dossier-fixes">
+                  {dossier.fixes.map((f) => (
+                    <li className="dossier-fix-item" key={f.before}>
+                      <span className="dossier-fix-before">Before: {f.before}</span>
+                      <span className="dossier-fix-arrow" aria-hidden="true">→</span>
+                      <span className="dossier-fix-after">After: {f.after}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Live Preview (sepia -> full color on hover) */}
+              <div className="dossier-section">
+                <div className="paper-subhead">Snapshot Preview</div>
+                <div className="dossier-preview">
+                  <div className="dossier-preview-bar">
+                    <span>{dossier.previewLabel}</span>
+                    <span>{openProject.tech.slice(0, 3).join(' · ')}</span>
+                  </div>
+                  <div style={{ fontSize: '0.94rem', lineHeight: 1.55 }}>{dossier.previewNote}</div>
+                </div>
+              </div>
+
+              <div className="paper-actions" style={{ marginTop: '1.25rem' }}>
+                <a
+                  href={openProject.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="press-btn press-btn-primary"
+                >
+                  Open Source Repository →
+                </a>
+                <button type="button" className="press-btn" onClick={() => setOpenProject(null)}>
+                  Back to Projects
+                </button>
+              </div>
+            </div>
+          </div>
+        )
+      })()}
     </div>
   )
 }
