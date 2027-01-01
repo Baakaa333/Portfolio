@@ -6,12 +6,11 @@ import CleanLayout from './components/clean/CleanLayout'
 import HackerLayout from './components/hacker/HackerLayout'
 import GlitchOverlay from './components/shared/GlitchOverlay'
 import TorBootSequence from './components/hacker/TorBootSequence'
-import BootSequence from './components/hacker/BootSequence'
 import Honeypot404 from './components/shared/Honeypot404'
 
 const TARGET = 'sudo su'
 
-// mode: 'clean' | 'glitching' | 'tor' | 'booting' | 'hacker'
+// mode: 'clean' | 'glitching' | 'tor' | 'hacker'
 export default function App() {
   const [mode, setMode] = useState('clean')
   const [typedSoFar, setTypedSoFar] = useState('')
@@ -19,7 +18,7 @@ export default function App() {
 
   // Apply body class for global CSS scoping
   useEffect(() => {
-    document.body.className = ['hacker', 'booting', 'glitching', 'tor'].includes(mode)
+    document.body.className = ['hacker', 'glitching', 'tor'].includes(mode)
       ? 'hacker-mode'
       : 'clean-mode'
   }, [mode])
@@ -79,14 +78,9 @@ export default function App() {
             {/* Glitch transition */}
             {mode === 'glitching' && <GlitchOverlay />}
 
-            {/* Tor .onion boot sequence */}
+            {/* Tor connecting loader -> straight to terminal */}
             {mode === 'tor' && (
-              <TorBootSequence onComplete={() => setMode('booting')} />
-            )}
-
-            {/* baakaa OS BIOS boot */}
-            {mode === 'booting' && (
-              <BootSequence onComplete={() => setMode('hacker')} />
+              <TorBootSequence onComplete={() => setMode('hacker')} />
             )}
 
             {/* Hacker terminal */}
