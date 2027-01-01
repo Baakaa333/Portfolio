@@ -805,42 +805,14 @@ export default function CleanLayout({ typedSoFar = '' }) {
                       {dossier.archTitle}
                     </div>
                     <div className="dossier-diagram">
-                      <svg viewBox="0 0 640 96" aria-label={dossier.archTitle}>
-                        {dossier.nodes.map((label, i) => {
-                          const x = 8 + i * 160
-                          return (
-                            <g key={label}>
-                              <rect
-                                x={x}
-                                y={18}
-                                width={136}
-                                height={56}
-                                rx={3}
-                                fill="#efe4ce"
-                                stroke="#2a2420"
-                                strokeWidth="2"
-                              />
-                              <text
-                                x={x + 68}
-                                y={50}
-                                textAnchor="middle"
-                                fill="#2a2420"
-                                fontSize="11"
-                                fontFamily="IBM Plex Mono, monospace"
-                                fontWeight="600"
-                              >
-                                {label}
-                              </text>
-                              {i < dossier.nodes.length - 1 && (
-                                <g stroke="#8c3024" strokeWidth="2">
-                                  <line x1={x + 136} y1={46} x2={x + 157} y2={46} />
-                                  <polyline points={`${x + 151},41 ${x + 158},46 ${x + 151},51`} fill="none" />
-                                </g>
-                              )}
-                            </g>
-                          )
-                        })}
-                      </svg>
+                      <div className="dossier-diagram-grid">
+                        {dossier.nodes.map((label, i) => (
+                          <div className="dossier-node" key={label}>
+                            <span className="dossier-node-num">{i + 1}.</span>
+                            {label}
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   </div>
 

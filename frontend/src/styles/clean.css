@@ -1590,7 +1590,7 @@ body.clean-mode ::selection {
     radial-gradient(circle at 20% 10%, rgba(120, 74, 24, 0.18), transparent 55%),
     linear-gradient(180deg, #ead7b0 0%, #d9bd88 100%);
   border: 1.5px solid #3a2614;
-  padding: 1.7rem 1.45rem 1.4rem;
+  padding: 2.35rem 1.45rem 1.4rem;
   color: #24160b;
   box-shadow:
     6px 6px 0 -2px #cbb07d,
@@ -1759,11 +1759,27 @@ body.clean-mode ::selection {
   overflow-x: auto;
 }
 
-.dossier-diagram svg {
-  display: block;
-  width: 100%;
-  min-width: 420px;
-  height: auto;
+.dossier-diagram-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.dossier-node {
+  border: 1.5px solid #2a2420;
+  background: #efe4ce;
+  padding: 0.42rem 0.48rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #2a2420;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.dossier-node-num {
+  color: #8c261c;
+  margin-right: 0.28rem;
 }
 
 .dossier-fixes {
