@@ -185,22 +185,13 @@ export default function HackerLayout({ onExit }) {
           <button type="button" className="bt-exit" onClick={onExit}>[exit]</button>
         </header>
 
-        {/* Top prompt bar */}
-        <form className="bt-top-prompt" onSubmit={handleSubmit}>
+        {/* Static top prompt bar */}
+        <div className="bt-top-prompt">
           <span className="bt-green">baakaa@localhost</span>
           <span className="bt-muted">:</span>
           <span className="bt-blue">~/portfolio</span>
           <span className="bt-muted"> [main] $</span>
-          <input
-            ref={inputRef}
-            className="bt-input"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder="type 'help' or 'exit'..."
-            autoComplete="off"
-            spellCheck={false}
-          />
-        </form>
+        </div>
 
         {/* Main 2-column grid */}
         <div className="bt-grid">
@@ -225,10 +216,18 @@ export default function HackerLayout({ onExit }) {
                   })}
                 </div>
               ))}
-              <div className="bt-live-prompt">
+              <form className="bt-live-prompt" onSubmit={handleSubmit}>
                 <span className="bt-green">baakaa@portfolio:~$</span>
-                <span className="bt-cursor" aria-hidden="true" />
-              </div>
+                <input
+                  ref={inputRef}
+                  className="bt-input"
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  placeholder="type 'help' or 'exit'..."
+                  autoComplete="off"
+                  spellCheck={false}
+                />
+              </form>
               <div ref={endRef} />
             </div>
           </section>
@@ -347,13 +346,14 @@ export default function HackerLayout({ onExit }) {
         }
         .bt-input {
           flex: 1;
-          min-width: 120px;
+          min-width: 100px;
           background: transparent;
           border: none;
           color: #e6eef2;
+          caret-color: #47c97e;
           font: inherit;
-          font-size: 0.8rem;
-          margin-left: 0.5rem;
+          font-size: 0.78rem;
+          padding: 0;
           outline: none;
         }
         .bt-input::placeholder { color: #54646e; }
