@@ -30,7 +30,7 @@ function getInitialPageIndex() {
   return idx >= 0 ? idx : 0
 }
 
-export default function CleanLayout({ typedSoFar = '' }) {
+export default function CleanLayout({ typedSoFar = '', onOpenTerminal }) {
   const [profile, setProfile] = useState(LOCAL_PROFILE)
   const [apiOnline, setApiOnline] = useState(false)
   const [activeSnippetIdx, setActiveSnippetIdx] = useState(0)
@@ -144,6 +144,14 @@ export default function CleanLayout({ typedSoFar = '' }) {
                   className="press-btn"
                 >
                   Contact &amp; CV
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenTerminal?.()}
+                  className="press-btn press-btn-accent"
+                  title="Or type 'sudo su' anywhere on the page"
+                >
+                  &gt;_ sudo su
                 </button>
                 <a
                   href={profile.meta.github}
