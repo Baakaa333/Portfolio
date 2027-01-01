@@ -146,6 +146,40 @@ body.clean-mode ::selection {
   font-weight: 600;
 }
 
+/* Visible keyboard-only sudo su callout with live letter match highlight */
+.paper-sudo-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 39px;
+  padding: 0.35rem 0.75rem;
+  border: 1.5px dashed var(--accent-red);
+  background: var(--accent-red-bg);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+  user-select: none;
+}
+
+.paper-sudo-kbd {
+  display: inline-flex;
+  padding: 0.14rem 0.42rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+
+.paper-sudo-kbd span.matched {
+  color: #5ee696;
+}
+
 /* ── Tall condensed masthead ("THE BAAKAA") ── */
 .paper-masthead {
   text-align: center;

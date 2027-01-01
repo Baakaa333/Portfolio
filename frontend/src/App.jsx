@@ -88,7 +88,7 @@ export default function App() {
 
             {/* Clean portfolio — hidden but mounted so no flicker on exit */}
             <div style={{ display: mode === 'clean' ? 'block' : 'none' }}>
-              <CleanLayout typedSoFar={typedSoFar} onOpenTerminal={triggerHacker} />
+              <CleanLayout typedSoFar={typedSoFar} />
             </div>
           </div>
         }

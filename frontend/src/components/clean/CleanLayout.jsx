@@ -30,7 +30,7 @@ function getInitialPageIndex() {
   return idx >= 0 ? idx : 0
 }
 
-export default function CleanLayout({ typedSoFar = '', onOpenTerminal }) {
+export default function CleanLayout({ typedSoFar = '' }) {
   const [profile, setProfile] = useState(LOCAL_PROFILE)
   const [apiOnline, setApiOnline] = useState(false)
   const [activeSnippetIdx, setActiveSnippetIdx] = useState(0)
@@ -145,14 +145,6 @@ export default function CleanLayout({ typedSoFar = '', onOpenTerminal }) {
                 >
                   Contact &amp; CV
                 </button>
-                <button
-                  type="button"
-                  onClick={() => onOpenTerminal?.()}
-                  className="press-btn press-btn-accent"
-                  title="Or type 'sudo su' anywhere on the page"
-                >
-                  &gt;_ sudo su
-                </button>
                 <a
                   href={profile.meta.github}
                   target="_blank"
@@ -161,6 +153,20 @@ export default function CleanLayout({ typedSoFar = '', onOpenTerminal }) {
                 >
                   GitHub
                 </a>
+                <span className="paper-sudo-hint" aria-label="Type sudo su on your keyboard to open the terminal">
+                  <span>Type</span>
+                  <kbd className="paper-sudo-kbd">
+                    {'sudo su'.split('').map((ch, i) => (
+                      <span
+                        key={i}
+                        className={i < typedSoFar.length ? 'matched' : ''}
+                      >
+                        {ch === ' ' ? '\u00a0' : ch}
+                      </span>
+                    ))}
+                  </kbd>
+                  <span>for terminal</span>
+                </span>
               </div>
             </div>
 
