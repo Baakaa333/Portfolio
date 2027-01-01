@@ -93,6 +93,14 @@ const DOSSIERS = {
   },
 }
 
+const DESK_FILTERS = ['ALL', 'FULL-STACK', 'NETWORK & INFOSEC', 'TOOLS & APPS', 'IN DEVELOPMENT']
+
+function getProjectDesk(proj) {
+  if (proj.id === 'proj_002') return 'NETWORK & INFOSEC'
+  if (proj.id === 'proj_005') return 'TOOLS & APPS'
+  return 'FULL-STACK'
+}
+
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']
 
 function getInitialPageIndex() {
@@ -107,6 +115,7 @@ export default function CleanLayout({ typedSoFar = '' }) {
   const [activeSnippetIdx, setActiveSnippetIdx] = useState(0)
   const [copied, setCopied] = useState(false)
   const [openProject, setOpenProject] = useState(null)
+  const [projectFilter, setProjectFilter] = useState('ALL')
 
   const [pageIdx, setPageIdx] = useState(getInitialPageIndex)
   const [turnState, setTurnState] = useState(null) // { fromIdx, direction, key }
@@ -335,112 +344,94 @@ export default function CleanLayout({ typedSoFar = '' }) {
           </>
         )
 
-      case 'projects':
+      case 'projects': {
+        const filteredProjects = profile.projects.filter((p) => {
+          if (projectFilter === 'ALL') return true
+          if (projectFilter === 'IN DEVELOPMENT') return p.status.toLowerCase().includes('development') || p.status.toLowerCase().includes('active')
+          return getProjectDesk(p) === projectFilter
+        })
+
         return (
-          <section className="inv-page">
-            <div className="inv-mast">
-              <h2 className="inv-mast-title">
-                Special Investigation: Featured Project Dispatches
-              </h2>
-              <p className="inv-mast-deck">
-                A Comprehensive Audit of Full-Stack Architecture, Hardened Infrastructure, and Open-Source Builds
-              </p>
+          <section className="pidx-page">
+            <div className="pidx-head">
+              <h2 className="pidx-title">Project Index &amp; Filed Dispatches</h2>
             </div>
 
-            <div className="inv-list">
-              {profile.projects.map((proj, i) => {
-                const dossier = DOSSIERS[proj.id] || DOSSIERS.proj_003
-                const roman = ROMAN[i] || String(i + 1)
+            <div className="pidx-filter-bar" role="tablist" aria-label="Filter projects by desk">
+              <span className="pidx-filter-label">Filter by desk:</span>
+              {DESK_FILTERS.map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  role="tab"
+                  aria-selected={projectFilter === f}
+                  className={`pidx-filter-btn ${projectFilter === f ? 'active' : ''}`}
+                  onClick={() => setProjectFilter(f)}
+                >
+                  [ {f} ]
+                </button>
+              ))}
+            </div>
+
+            <div className="pidx-grid">
+              {filteredProjects.map((proj) => {
+                const isRed = proj.status === 'Live' || proj.status.toLowerCase().includes('development') || proj.status === 'Active'
                 const shortRepo = proj.github.replace('https://', '')
                 return (
-                  <article className="inv-story" key={proj.id}>
-                    <h3
-                      className="inv-headline"
-                      onClick={() => setOpenProject(proj)}
-                    >
-                      {roman}. {proj.title}: {proj.headline || proj.subtitle}
-                    </h3>
-                    <p className="inv-deck">{proj.subtitle}</p>
+                  <article
+                    className="pidx-card"
+                    key={proj.id}
+                    onClick={() => setOpenProject(proj)}
+                  >
+                    <div className="pidx-card-top">
+                      <span className={`pidx-badge ${isRed ? 'red' : 'teal'}`}>
+                        [ {proj.status.toUpperCase()} ]
+                      </span>
+                    </div>
 
-                    <div className="inv-body-grid">
-                      {/* Left figure frame */}
-                      <figure
-                        className="inv-figure"
-                        onClick={() => setOpenProject(proj)}
-                        title="Open full project evidence board"
-                      >
-                        <div className="inv-figure-art">
-                          <div className="inv-fig-top">
-                            <span>NODE {proj.ip}</span>
-                            <span>{proj.status}</span>
-                          </div>
-                          <div className="inv-fig-flow">
-                            {dossier.nodes.map((node, ni) => (
-                              <span className="inv-fig-node" key={node}>
-                                {ni + 1}. {node}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                        <figcaption className="inv-fig-caption">
-                          Fig {i + 1}. {dossier.archTitle} — click to inspect full dossier.
-                        </figcaption>
-                      </figure>
+                    <h3 className="pidx-card-title">{proj.title}</h3>
+                    <p className="pidx-card-sub">{proj.subtitle}</p>
+                    <p className="pidx-card-desc">{proj.description}</p>
 
-                      {/* Right byline, multi-column copy & spec matrix */}
-                      <div className="inv-right">
-                        <div className="inv-byline">
-                          Reported by {profile.meta.name} — {proj.roleLabel || 'Engineer'}
-                        </div>
-                        <p className="inv-prose">
-                          <strong>ITAHARI —</strong> {proj.description}
-                        </p>
-
-                        <div className="inv-matrix">
-                          <div className="inv-matrix-head">
-                            Technical Dispatch &amp; Specifications
-                          </div>
-                          <ul className="inv-matrix-list">
-                            <li>
-                              <strong>Architecture:</strong> {proj.tech.join(', ')}
-                            </li>
-                            <li>
-                              <strong>Impact:</strong> {proj.impact}
-                            </li>
-                            <li>
-                              <strong>Status:</strong> {proj.status} · <strong>Node:</strong> <code>{proj.ip}</code>
-                            </li>
-                            <li>
-                              <strong>Source:</strong>{' '}
-                              <a
-                                className="paper-inline-link"
-                                href={proj.github}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                              >
-                                {shortRepo}
-                              </a>
-                            </li>
-                          </ul>
-                        </div>
-
-                        <div className="inv-actions">
-                          <button
-                            type="button"
-                            className="paper-report-btn"
-                            onClick={() => setOpenProject(proj)}
-                          >
-                            Read Full Report →
-                          </button>
-                        </div>
+                    <div className="pidx-card-meta">
+                      <div>
+                        <strong>Node:</strong> <code>{proj.ip}</code> · <strong>Stack:</strong> {proj.tech.slice(0, 4).join(', ')}
+                      </div>
+                      <div>
+                        <strong>Repo:</strong>{' '}
+                        <a
+                          className="paper-inline-link"
+                          href={proj.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          {shortRepo}
+                        </a>
                       </div>
                     </div>
+
+                    <button
+                      type="button"
+                      className="pidx-report-btn"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        setOpenProject(proj)
+                      }}
+                    >
+                      [ Read Full Report → ]
+                    </button>
                   </article>
                 )
               })}
             </div>
+
+            <div className="pidx-notice">
+              [ NOTICE: {filteredProjects.length} OF {profile.projects.length} DISPATCHES DISPLAYED — CLICK ANY DISPATCH TO OPEN FULL EXPANDED DOSSIER REPORT ]
+            </div>
           </section>
         )
+      }
 
       case 'skills':
         return (
