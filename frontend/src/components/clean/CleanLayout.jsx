@@ -732,115 +732,141 @@ export default function CleanLayout({ typedSoFar = '' }) {
 
       {openProject && (() => {
         const dossier = DOSSIERS[openProject.id] || DOSSIERS.proj_003
+        const caseNum = String(profile.projects.findIndex((p) => p.id === openProject.id) + 1).padStart(2, '0')
         return (
           <div
             className="dossier-backdrop"
             role="dialog"
             aria-modal="true"
-            aria-label={`${openProject.title} dossier`}
+            aria-label={`${openProject.title} case file`}
             onClick={() => setOpenProject(null)}
           >
-            <div className="dossier-modal" onClick={(e) => e.stopPropagation()}>
-              <div className="dossier-head">
-                <div>
-                  <span className="paper-tag">Dossier Clipping · {openProject.ip} · {openProject.status}</span>
-                  <h2 style={{ margin: '0.1rem 0 0.25rem', fontFamily: 'var(--font-masthead)', fontSize: '1.85rem', lineHeight: 1.1 }}>
-                    {openProject.title}
-                  </h2>
-                  <div style={{ fontStyle: 'italic', color: 'var(--accent-ochre)', fontSize: '0.96rem' }}>
-                    {openProject.subtitle}
-                  </div>
-                </div>
+            <div className="dossier-board" onClick={(e) => e.stopPropagation()}>
+              {/* Red yarn strings connecting evidence cards */}
+              <svg className="dossier-strings" viewBox="0 0 960 640" preserveAspectRatio="none" aria-hidden="true">
+                <line x1="255" y1="88" x2="710" y2="96" stroke="#a6241a" strokeWidth="2.2" opacity="0.88" />
+                <line x1="710" y1="96" x2="710" y2="295" stroke="#a6241a" strokeWidth="2" opacity="0.82" />
+                <line x1="255" y1="310" x2="710" y2="295" stroke="#a6241a" strokeWidth="2" opacity="0.8" />
+                <line x1="255" y1="310" x2="705" y2="490" stroke="#a6241a" strokeWidth="2" opacity="0.78" />
+              </svg>
+
+              <div className="dossier-board-top">
+                <span className="dossier-board-tag">
+                  Evidence Board · Node {openProject.ip} · {openProject.status}
+                </span>
                 <button type="button" className="dossier-close" onClick={() => setOpenProject(null)}>
-                  Close ×
+                  Close Case ×
                 </button>
               </div>
 
-              <p style={{ margin: '0 0 0.75rem', fontSize: '0.95rem', lineHeight: 1.65, color: 'var(--ink-soft)' }}>
-                {openProject.description}
-              </p>
+              <div className="dossier-grid">
+                {/* Left: Stacked paperclipped crime file */}
+                <article className="case-file">
+                  <span className="case-clip" aria-hidden="true" />
+                  <span className="case-stamp">{openProject.status === 'Live' ? 'VERIFIED' : openProject.status}</span>
 
-              {/* Architecture / Threat Model */}
-              <div className="dossier-section">
-                <div className="paper-subhead">Architecture &amp; Threat Model — {dossier.archTitle}</div>
-                <div className="dossier-diagram">
-                  <svg viewBox="0 0 640 96" aria-label={dossier.archTitle}>
-                    {dossier.nodes.map((label, i) => {
-                      const x = 8 + i * 160
-                      return (
-                        <g key={label}>
-                          <rect
-                            x={x}
-                            y={18}
-                            width={136}
-                            height={56}
-                            rx={3}
-                            fill="#efe4ce"
-                            stroke="#2a2420"
-                            strokeWidth="2"
-                          />
-                          <text
-                            x={x + 68}
-                            y={50}
-                            textAnchor="middle"
-                            fill="#2a2420"
-                            fontSize="11"
-                            fontFamily="IBM Plex Mono, monospace"
-                            fontWeight="600"
-                          >
-                            {label}
-                          </text>
-                          {i < dossier.nodes.length - 1 && (
-                            <g stroke="#8c3024" strokeWidth="2">
-                              <line x1={x + 136} y1={46} x2={x + 157} y2={46} />
-                              <polyline points={`${x + 151},41 ${x + 158},46 ${x + 151},51`} fill="none" />
-                            </g>
-                          )}
-                        </g>
-                      )
-                    })}
-                  </svg>
-                </div>
-              </div>
+                  <div className="case-code">CASE {caseNum}</div>
+                  <h2 className="case-title">{openProject.title}</h2>
+                  <div className="case-sub">{openProject.subtitle}</div>
+                  <p className="case-desc">{openProject.description}</p>
 
-              {/* Challenge & Fix */}
-              <div className="dossier-section">
-                <div className="paper-subhead">Challenge &amp; Fix (Vulnerability → Hardening)</div>
-                <ul className="dossier-fixes">
-                  {dossier.fixes.map((f) => (
-                    <li className="dossier-fix-item" key={f.before}>
-                      <span className="dossier-fix-before">Before: {f.before}</span>
-                      <span className="dossier-fix-arrow" aria-hidden="true">→</span>
-                      <span className="dossier-fix-after">After: {f.after}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Live Preview (sepia -> full color on hover) */}
-              <div className="dossier-section">
-                <div className="paper-subhead">Snapshot Preview</div>
-                <div className="dossier-preview">
-                  <div className="dossier-preview-bar">
-                    <span>{dossier.previewLabel}</span>
-                    <span>{openProject.tech.slice(0, 3).join(' · ')}</span>
+                  <div className="paper-subhead" style={{ marginBottom: '0.4rem' }}>
+                    Challenge &amp; Fix (Before → After)
                   </div>
-                  <div style={{ fontSize: '0.94rem', lineHeight: 1.55 }}>{dossier.previewNote}</div>
-                </div>
-              </div>
+                  <ul className="dossier-fixes">
+                    {dossier.fixes.map((f) => (
+                      <li className="dossier-fix-item" key={f.before}>
+                        <span className="dossier-fix-before">− {f.before}</span>
+                        <span className="dossier-fix-after">+ {f.after}</span>
+                      </li>
+                    ))}
+                  </ul>
 
-              <div className="paper-actions" style={{ marginTop: '1.25rem' }}>
-                <a
-                  href={openProject.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="press-btn press-btn-primary"
-                >
-                  Open Source Repository →
-                </a>
-                <button type="button" className="press-btn" onClick={() => setOpenProject(null)}>
-                  Back to Projects
-                </button>
+                  <div className="paper-actions" style={{ marginTop: '1.15rem' }}>
+                    <a
+                      href={openProject.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="press-btn press-btn-primary"
+                    >
+                      Source Repository →
+                    </a>
+                    <button type="button" className="press-btn" onClick={() => setOpenProject(null)}>
+                      Back to Projects
+                    </button>
+                  </div>
+                </article>
+
+                {/* Right: Pinned newspaper clipping, sticky note & Polaroid */}
+                <div className="evidence-stack">
+                  <div className="evidence-card evidence-clipping">
+                    <span className="evidence-pin" aria-hidden="true" />
+                    <div className="paper-subhead" style={{ marginBottom: '0.5rem' }}>
+                      {dossier.archTitle}
+                    </div>
+                    <div className="dossier-diagram">
+                      <svg viewBox="0 0 640 96" aria-label={dossier.archTitle}>
+                        {dossier.nodes.map((label, i) => {
+                          const x = 8 + i * 160
+                          return (
+                            <g key={label}>
+                              <rect
+                                x={x}
+                                y={18}
+                                width={136}
+                                height={56}
+                                rx={3}
+                                fill="#efe4ce"
+                                stroke="#2a2420"
+                                strokeWidth="2"
+                              />
+                              <text
+                                x={x + 68}
+                                y={50}
+                                textAnchor="middle"
+                                fill="#2a2420"
+                                fontSize="11"
+                                fontFamily="IBM Plex Mono, monospace"
+                                fontWeight="600"
+                              >
+                                {label}
+                              </text>
+                              {i < dossier.nodes.length - 1 && (
+                                <g stroke="#8c3024" strokeWidth="2">
+                                  <line x1={x + 136} y1={46} x2={x + 157} y2={46} />
+                                  <polyline points={`${x + 151},41 ${x + 158},46 ${x + 151},51`} fill="none" />
+                                </g>
+                              )}
+                            </g>
+                          )
+                        })}
+                      </svg>
+                    </div>
+                  </div>
+
+                  <div className="evidence-card evidence-sticky">
+                    <span className="evidence-pin" aria-hidden="true" />
+                    <div style={{ fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.3rem', color: '#7a2518' }}>
+                      Field Notes · Stack
+                    </div>
+                    <div><strong>Impact:</strong> {openProject.impact}</div>
+                    <div><strong>Tech:</strong> {openProject.tech.join(' · ')}</div>
+                    <div><strong>Node IP:</strong> {openProject.ip}</div>
+                  </div>
+
+                  <div className="evidence-card evidence-polaroid">
+                    <span className="evidence-pin" aria-hidden="true" />
+                    <div className="dossier-preview">
+                      <div className="dossier-preview-bar">
+                        <span>{dossier.previewLabel}</span>
+                      </div>
+                      <div style={{ fontSize: '0.86rem', lineHeight: 1.5 }}>{dossier.previewNote}</div>
+                    </div>
+                    <div style={{ marginTop: '0.45rem', textAlign: 'center', fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: '#5b4b38' }}>
+                      EXHIBIT {caseNum} · HOVER PHOTO FOR COLOR
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
