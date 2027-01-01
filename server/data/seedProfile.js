@@ -133,22 +133,6 @@ export const SEED_PROFILE = {
       color: '#8c3024',
     },
     {
-      id: 'proj_002',
-      title: 'Campus Net Plan',
-      headline: 'Auditing and Hardening 1,100+ Nodes',
-      subtitle: 'Network Segmentation, Traffic Shaping, and Security Audits at Itahari International College',
-      roleLabel: 'Network Security Lead',
-      description:
-        'To secure critical academic infrastructure across the campus of Itahari International College, the Campus Net Plan introduces a comprehensive segmented network architecture with strict VLAN isolation, QoS bandwidth shaping, wireless coverage planning, and firewall ruleset audits.',
-      tech: ['Cisco IOS', 'Wireshark', 'Bettercap', 'Python', 'SIEM'],
-      status: 'Completed',
-      impact: '1,100+ node campus network designed',
-      ip: '192.168.1.1',
-      position: { lat: 26.6583, lng: 87.2833 },
-      github: 'https://github.com/Baakaa333',
-      color: '#2d5b54',
-    },
-    {
       id: 'proj_003',
       title: 'Terminal Portfolio Core',
       headline: 'The Dual-Skin Web Interface',

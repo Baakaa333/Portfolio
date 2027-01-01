@@ -36,17 +36,6 @@ const DOSSIERS = {
     previewLabel: 'Khaja Ghar · Marketplace Preview (hover for color)',
     previewNote: 'Mobile-first vendor onboarding, live order queue, and digital menu catalog optimized for Nepali bandwidth conditions.',
   },
-  proj_002: {
-    archTitle: 'Campus VLAN & Hardening Topology',
-    nodes: ['1,100+ Nodes', 'VLAN 10 / 20 / 30', 'Firewall + QoS', 'SIEM Collector'],
-    fixes: [
-      { before: 'Flat LAN exposing staff & student traffic', after: 'Segmented VLANs with strict ACL rules' },
-      { before: 'Unthrottled peer-to-peer congestion', after: 'QoS bandwidth shaping per subnet' },
-      { before: 'Exposed SNMP & open admin ports', after: 'Hardened services + centralized log alerts' },
-    ],
-    previewLabel: 'Campus Net Plan · Topology Preview (hover for color)',
-    previewNote: 'Designed wireless coverage, firewall ruleset audits, and tiered CVSS remediation roadmap across 1,100+ active endpoints.',
-  },
   proj_003: {
     archTitle: 'Dual-Interface MERN & Security Flow',
     nodes: ['React + PGP Client', 'Express + Honeypot', 'MongoDB / Fallback', 'CVE Advisory Engine'],
@@ -96,8 +85,8 @@ const DOSSIERS = {
 const DESK_FILTERS = ['ALL', 'FULL-STACK', 'NETWORK & INFOSEC', 'TOOLS & APPS', 'IN DEVELOPMENT']
 
 function getProjectDesk(proj) {
-  if (proj.id === 'proj_002') return 'NETWORK & INFOSEC'
   if (proj.id === 'proj_005') return 'TOOLS & APPS'
+  if (proj.id === 'proj_003') return 'NETWORK & INFOSEC'
   return 'FULL-STACK'
 }
 
