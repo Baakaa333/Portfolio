@@ -1,358 +1,466 @@
-import { useState, useCallback, useRef, useEffect } from 'react'
-import CLIMode from './CLIMode'
-import PacketCapture from './PacketCapture'
-import GlobeCanvas from './GlobeCanvas'
-import LiveTerminalStream from './LiveTerminalStream'
-import TerminalSidebar from './TerminalSidebar'
-import MatrixRain from './MatrixRain'
-import { useAudio } from '../../hooks/useAudio'
+import { useState, useRef, useEffect } from 'react'
+import { PROFILE } from '../../data/profile'
 
-// ── Uptime counter ────────────────────────────────────────────────────────────
-function useUptime() {
-  const [s, setS] = useState(0)
-  useEffect(() => {
-    const id = setInterval(() => setS(t => t + 1), 1000)
-    return () => clearInterval(id)
-  }, [])
-  const h = String(Math.floor(s / 3600)).padStart(2, '0')
-  const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0')
-  const sec = String(s % 60).padStart(2, '0')
-  return `${h}:${m}:${sec}`
+const ASCII_BANNER = String.raw` ____    ___    ___    _  __   ___    ___
+| __ )  / _ \  / _ \  | |/ /  / _ \  / _ \
+|  _ \ | |_| || |_| | | ' /  | |_| || |_| |
+| |_) ||  _  ||  _  | | . \  |  _  ||  _  |
+|____/ |_| |_||_| |_| |_|\_\ |_| |_||_| |_|`
+
+const ASCII_LOGO_TOP = [
+  '        .         ',
+  '       / \\        ',
+  '      /   \\       ',
+  '     .#####.      ',
+  '    :#######:     ',
+  '   .#########.    ',
+  '  / ###########:  ',
+  ' /  ###########:  ',
+]
+
+const ASCII_LOGO_BOT = [
+  '.###: +++++/oo :.###.',
+  ':######/ # ### .######:',
+  ' "#####`       `#####"',
+]
+
+const DEFENSE_BARS = [
+  { label: 'Full-Stack Dev', pct: 100 },
+  { label: 'Network Sec', pct: 90 },
+  { label: 'Penetration', pct: 80 },
+]
+
+function barText(pct) {
+  const filled = Math.round(pct / 10)
+  return '█'.repeat(filled) + '░'.repeat(10 - filled)
 }
 
-// ── Thin section divider ──────────────────────────────────────────────────────
-const HLine = ({ color = '#0e1e1a', label, labelColor = '#1a5540' }) => (
-  <div style={{
-    flexShrink: 0, display: 'flex', alignItems: 'center',
-    fontFamily: "'JetBrains Mono',monospace", fontSize: '0.6rem',
-    color, lineHeight: 1, whiteSpace: 'pre', userSelect: 'none',
-  }}>
-    <span>├</span>
-    <span style={{ color }}>{`─`.repeat(4)}</span>
-    {label && <span style={{ color: labelColor, padding: '0 0.375rem' }}>{label}</span>}
-    <span style={{ flex: 1, color }}>{`─`.repeat(60)}</span>
-    <span>┤</span>
-  </div>
-)
-
-// ── Pane header bar ───────────────────────────────────────────────────────────
-const PaneBar = ({ title, right, accent = '#1a5540' }) => (
-  <div style={{
-    flexShrink: 0, display: 'flex', alignItems: 'center',
-    padding: '0.15rem 0.5rem', borderBottom: '1px solid #0a1e18',
-    background: '#020808', fontFamily: "'JetBrains Mono',monospace",
-    fontSize: '0.6rem', gap: '0.5rem', whiteSpace: 'nowrap',
-  }}>
-    <span style={{ color: '#0e2a22' }}>┌─</span>
-    <span style={{ color: accent }}>{title}</span>
-    <span style={{ flex: 1, color: '#081410' }}>{'─'.repeat(20)}</span>
-    {right && <span style={{ color: '#0e2a22' }}>{right}</span>}
-    <span style={{ color: '#0e2a22' }}>─┐</span>
-  </div>
-)
-
-// ── View mode toggle button ───────────────────────────────────────────────────
-const VMBtn = ({ active, onClick, children }) => (
-  <button onClick={onClick} style={{
-    fontFamily: "'JetBrains Mono',monospace", fontSize: '0.55rem',
-    background: active ? 'rgba(0,255,200,0.08)' : 'transparent',
-    border: `1px solid ${active ? 'rgba(0,255,200,0.35)' : '#0e2a22'}`,
-    borderRadius: 3, padding: '0.15rem 0.5rem',
-    color: active ? '#00ffe0' : '#1a5040',
-    cursor: 'pointer', transition: 'all 150ms',
-  }}>{children}</button>
-)
-
-// ── VIEW MODES ────────────────────────────────────────────────────────────────
-// 'globe'  — GlobeCanvas (top 45%) + LiveTerminalStream (bottom 55%)
-// 'stream' — Full-height LiveTerminalStream
-// 'legacy' — Original SystemHealthPane layout
+function buildInitialHistory() {
+  const projectLines = PROFILE.projects.map(
+    (p) => `drwxr-xr-x  ${p.title.toLowerCase().replace(/\s+/g, '-')}/`.padEnd(30) + `[${p.tech.slice(0, 2).join(' / ')}]`
+  )
+  return [
+    {
+      id: 'init-1',
+      cmd: 'whoami',
+      lines: [
+        `${PROFILE.meta.name} — alias '${PROFILE.meta.alias}'. MERN stack developer and ethical hacker.`,
+        'Currently pursuing BIT at Itahari International College. Builder by day, breaker by permission.',
+      ],
+    },
+    {
+      id: 'init-2',
+      cmd: 'ls -la projects/',
+      lines: projectLines,
+    },
+    {
+      id: 'init-3',
+      cmd: 'cat skills.txt',
+      lines: [
+        'Languages: JavaScript, TypeScript, Python, Dart / Flutter, C, Java',
+        'Stack:     MongoDB, Express.js, React, Node.js, MySQL',
+        'Security:  Network Pentesting, Wi-Fi Auditing, Wireshark, Bettercap, Metasploit, SIEM',
+      ],
+    },
+    {
+      id: 'init-4',
+      cmd: './security-labs.sh',
+      lines: [
+        { text: '[✓] Environment: Secured', ok: true },
+        { text: '[✓] Status: 200 OK — Active Defense Ready', ok: true },
+      ],
+    },
+  ]
+}
 
 export default function HackerLayout({ onExit }) {
-  const [isRoot,   setIsRoot]   = useState(false)
-  const [viewMode, setViewMode] = useState('globe')
-  const [targeted, setTargeted] = useState(null)
-  const uptime = useUptime()
-  const { audioEnabled, toggleAudio, playClick } = useAudio()
-
-  // sudo su key-listener (outside CLI input)
-  const [typedBuf, setTypedBuf] = useState('')
-  const bufRef = useRef('')
-  const TARGET = 'sudo su'
+  const [history, setHistory] = useState(buildInitialHistory)
+  const [input, setInput] = useState('')
+  const inputRef = useRef(null)
+  const endRef = useRef(null)
+  const idRef = useRef(0)
 
   useEffect(() => {
-    const onKey = (e) => {
-      if (isRoot) return
-      const tag = document.activeElement?.tagName
-      if (tag === 'INPUT' || tag === 'TEXTAREA') return
-      const ch = e.key
-      if (ch.length !== 1) return
-      bufRef.current += ch
-      if (TARGET.startsWith(bufRef.current)) {
-        setTypedBuf(bufRef.current)
-      } else {
-        bufRef.current = ch
-        setTypedBuf(TARGET.startsWith(ch) ? ch : '')
-      }
-      if (bufRef.current.length > TARGET.length) {
-        bufRef.current = bufRef.current.slice(-TARGET.length)
-        setTypedBuf(TARGET.startsWith(bufRef.current) ? bufRef.current : '')
-      }
-      if (bufRef.current === TARGET) setTimeout(() => setIsRoot(true), 300)
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [isRoot])
-
-  const handleNodeClick = useCallback((node) => {
-    setTargeted(n => n === node.id ? null : node.id)
+    inputRef.current?.focus()
   }, [])
 
-  // ── Left pane content based on viewMode ──────────────────────────────────
-  const LeftContent = () => {
-    if (viewMode === 'stream') {
-      return (
-        <div style={{ flex: 1, overflow: 'hidden', position: 'relative' }}>
-          <MatrixRain />
-          <div style={{ position: 'relative', zIndex: 1, height: '100%' }}>
-            <LiveTerminalStream />
-          </div>
-        </div>
-      )
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: 'smooth' })
+  }, [history])
+
+  const runCommand = async (raw) => {
+    const cmd = raw.trim()
+    const lower = cmd.toLowerCase()
+    if (!cmd) return
+
+    if (lower === 'clear') {
+      setHistory([])
+      return
     }
-    // 'globe' mode — globe top, stream bottom
-    return (
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-        {/* Globe */}
-        <div style={{ height: '42%', flexShrink: 0, position: 'relative', borderBottom: '1px solid #0a1e18' }}>
-          <GlobeCanvas targetedNode={targeted} onNodeClick={handleNodeClick} />
-        </div>
-        {/* Live stream below globe */}
-        <div style={{ flex: 1, overflow: 'hidden', position: 'relative' }}>
-          <MatrixRain />
-          <div style={{ position: 'relative', zIndex: 1, height: '100%' }}>
-            <LiveTerminalStream />
-          </div>
-        </div>
-      </div>
-    )
+    if (lower === 'exit' || lower === 'quit') {
+      onExit?.()
+      return
+    }
+
+    let lines = []
+    if (lower === 'help') {
+      lines = [
+        'Available commands:',
+        '  whoami            — profile summary',
+        '  ls / projects     — list portfolio projects',
+        '  cat skills.txt    — show technical stack',
+        '  labs              — list security lab writeups',
+        '  contact           — email & social channels',
+        '  resume            — download CVE-2026-CORE.md',
+        '  clear             — clear terminal history',
+        '  exit              — return to newspaper edition',
+      ]
+    } else if (lower === 'whoami') {
+      lines = [
+        `${PROFILE.meta.name} (${PROFILE.meta.alias}) — ${PROFILE.meta.title}`,
+        PROFILE.about,
+      ]
+    } else if (lower === 'ls' || lower === 'ls -la' || lower === 'ls -la projects/' || lower === 'projects') {
+      lines = PROFILE.projects.map(
+        (p) => `drwxr-xr-x  ${p.title.padEnd(24)} [${p.status}]  ${p.tech.join(', ')}`
+      )
+    } else if (lower === 'skills' || lower === 'cat skills.txt') {
+      lines = (PROFILE.skillCategories || []).map(
+        (g) => `${g.label.padEnd(22)} ${g.skills.map((s) => `${s.name} (${s.level}%)`).join(', ')}`
+      )
+    } else if (lower === 'labs' || lower === './security-labs.sh') {
+      lines = (PROFILE.labs || []).map(
+        (l) => ({ text: `[${l.classification}] ${l.title} — ${l.outcome}`, ok: true })
+      )
+    } else if (lower === 'contact') {
+      lines = [
+        `Email:     ${PROFILE.meta.email}`,
+        `GitHub:    ${PROFILE.meta.github}`,
+        `Instagram: ${PROFILE.meta.instagram}`,
+        `Location:  ${PROFILE.meta.location}`,
+      ]
+    } else if (lower === 'resume') {
+      try {
+        const res = await fetch('/api/resume')
+        if (!res.ok) throw new Error('offline')
+        const blob = await res.blob()
+        const url = URL.createObjectURL(blob)
+        const a = document.createElement('a')
+        a.href = url
+        a.download = 'CVE-2026-CORE-baakaa.md'
+        a.click()
+        URL.revokeObjectURL(url)
+        lines = [{ text: '[✓] Downloaded CVE-2026-CORE-baakaa.md', ok: true }]
+      } catch {
+        lines = [{ text: '[!] Express API offline (:5000).', err: true }]
+      }
+    } else {
+      lines = [{ text: `command not found: ${cmd}. Type 'help' for available commands.`, err: true }]
+    }
+
+    idRef.current += 1
+    setHistory((prev) => [...prev, { id: `cmd-${idRef.current}`, cmd, lines }])
+  }
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    runCommand(input)
+    setInput('')
   }
 
   return (
-    <div style={{
-      position: 'fixed', inset: 0,
-      background: '#000',
-      fontFamily: "'JetBrains Mono', monospace",
-      display: 'flex', flexDirection: 'column',
-      overflow: 'hidden',
-      color: '#00ffe0',
-    }}>
-      {/* CRT flicker sweep — horizontal glow bar drifts top→bottom every 7s */}
-      <div className="flicker-sweep" />
+    <div
+      className="bt-backdrop"
+      onClick={() => inputRef.current?.focus()}
+    >
+      <div className="bt-window">
+        {/* macOS-style titlebar */}
+        <header className="bt-titlebar">
+          <div className="bt-dots">
+            <button type="button" className="bt-dot red" title="Exit to newspaper" onClick={onExit} aria-label="Exit terminal" />
+            <span className="bt-dot amber" />
+            <span className="bt-dot green" />
+          </div>
+          <div className="bt-title">baakaa@portfolio:~</div>
+          <button type="button" className="bt-exit" onClick={onExit}>[exit]</button>
+        </header>
 
-      {/* ══ OUTER TOP BORDER ══════════════════════════════════════════════════ */}
-      <div style={{
-        flexShrink: 0, color: '#0a1e18', fontSize: '0.6rem',
-        lineHeight: 1, whiteSpace: 'pre', display: 'flex', alignItems: 'center',
-        fontFamily: "'JetBrains Mono',monospace",
-      }}>
-        <span>┌</span>
-        <span style={{ color: '#0e2a22' }}>{'─'.repeat(6)}</span>
-        <span style={{ color: '#00ffe0', padding: '0 0.35rem', textShadow: '0 0 10px #00ffe088' }}>
-          [ baakaa OS v2.026 — 🧅 baakaa777xr3p4qzm9y2kwd81c3.onion ]
-        </span>
-        <span style={{ flex: 1, color: '#0a1e18' }}>{'─'.repeat(30)}</span>
-        <button onClick={onExit} style={{
-          background: 'none', border: '1px solid #0e2a22', color: '#1a5040',
-          fontFamily: 'inherit', fontSize: '0.55rem', cursor: 'pointer',
-          padding: '0 0.375rem', lineHeight: 1.6, marginRight: '0.25rem',
-          transition: 'all 150ms',
-        }}
-          onMouseEnter={e => { e.target.style.borderColor='#ff4444'; e.target.style.color='#ff4444' }}
-          onMouseLeave={e => { e.target.style.borderColor='#0e2a22'; e.target.style.color='#1a5040' }}
-        >[exit]</button>
-        <span>┐</span>
-      </div>
-
-      {/* ══ STICKY SESSION HEADER ═════════════════════════════════════════════ */}
-      <div style={{
-        flexShrink: 0,
-        display: 'flex', alignItems: 'center', gap: '0.75rem',
-        padding: '0.25rem 0.75rem',
-        background: '#020c0a',
-        borderBottom: '1px solid #0a1e18',
-        fontFamily: "'JetBrains Mono',monospace",
-        fontSize: '0.6rem',
-        flexWrap: 'wrap',
-      }}>
-        {/* Session info */}
-        <span style={{ color: '#1a5040' }}>SESSION:</span>
-        <span style={{ color: isRoot ? '#ff4444' : '#00ffe0', textShadow: '0 0 6px currentColor' }}>
-          {isRoot ? 'root@node-7' : 'ghost@node-7'}
-        </span>
-        <span style={{ color: '#0a1e18' }}>│</span>
-        <span style={{ color: '#1a5040' }}>UPTIME:</span>
-        <span style={{ color: '#22d3ee' }}>{uptime}</span>
-        <span style={{ color: '#0a1e18' }}>│</span>
-        <span style={{ color: '#1a5040' }}>CONN:</span>
-        <span style={{ color: '#00ff41', textShadow: '0 0 6px #00ff4155' }}>ENCRYPTED</span>
-        <span style={{ color: '#0a1e18' }}>│</span>
-        {isRoot && (
-          <>
-            <span style={{ color: '#ff2222', textShadow: '0 0 8px #ff0000', animation: 'blink 0.8s step-end infinite' }}>
-              ⚡ ROOT
-            </span>
-            <span style={{ color: '#0a1e18' }}>│</span>
-          </>
-        )}
-
-        {/* View mode toggles */}
-        <div style={{ display: 'flex', gap: '0.25rem', marginLeft: 'auto' }}>
-          <VMBtn active={viewMode==='globe'}  onClick={()=>setViewMode('globe')}>GLOBE</VMBtn>
-          <VMBtn active={viewMode==='stream'} onClick={()=>setViewMode('stream')}>STREAM</VMBtn>
-        </div>
-
-        {/* Audio toggle */}
-        <button onClick={toggleAudio} style={{
-          fontFamily: 'inherit', fontSize: '0.55rem',
-          background: audioEnabled ? 'rgba(0,255,65,0.06)' : 'transparent',
-          border: `1px solid ${audioEnabled ? 'rgba(0,255,65,0.25)' : '#0e2a22'}`,
-          borderRadius: 3, padding: '0.15rem 0.5rem',
-          color: audioEnabled ? '#00ff41' : '#1a5040',
-          cursor: 'pointer', transition: 'all 150ms',
-        }}>
-          {audioEnabled ? '🔊 SFX' : '🔇 SFX'}
-        </button>
-      </div>
-
-      {/* ══ TOP ROW: LEFT (Globe+Stream) + RIGHT (CLI + Sidebar) ══════════════ */}
-      <div style={{ display: 'flex', flex: 1, overflow: 'hidden', minHeight: 0 }}>
-
-        {/* ── LEFT BORDER ─────────────────────────────────────────────────── */}
-        <div style={{ flexShrink: 0, color: '#0a1e18', fontSize: '0.6rem', display: 'flex', flexDirection: 'column', userSelect: 'none' }}>
-          {Array.from({ length: 200 }).map((_, i) => <div key={i} style={{ lineHeight: 1.3 }}>│</div>)}
-        </div>
-
-        {/* ── LEFT PANE (60%) ──────────────────────────────────────────────── */}
-        <div style={{ width: '60%', display: 'flex', flexDirection: 'column', overflow: 'hidden', flexShrink: 0 }}>
-          <PaneBar
-            title={viewMode === 'stream' ? '[ LIVE INTEL STREAM — ghost@node-7 ]' : '[ GLOBE + LIVE STREAM ]'}
-            right={`[ pane:L ]`}
-            accent="#00ffe0"
+        {/* Top prompt bar */}
+        <form className="bt-top-prompt" onSubmit={handleSubmit}>
+          <span className="bt-green">baakaa@localhost</span>
+          <span className="bt-muted">:</span>
+          <span className="bt-blue">~/portfolio</span>
+          <span className="bt-muted"> [main] $</span>
+          <input
+            ref={inputRef}
+            className="bt-input"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="type 'help' or 'exit'..."
+            autoComplete="off"
+            spellCheck={false}
           />
-          <LeftContent />
-        </div>
+        </form>
 
-        {/* ── VERTICAL DIVIDER ─────────────────────────────────────────────── */}
-        <div style={{ flexShrink: 0, color: '#0a1e18', fontSize: '0.6rem', display: 'flex', flexDirection: 'column', userSelect: 'none' }}>
-          <div style={{ color: '#0e2a22', lineHeight: 1 }}>┼</div>
-          {Array.from({ length: 200 }).map((_, i) => <div key={i} style={{ lineHeight: 1.3 }}>│</div>)}
-        </div>
+        {/* Main 2-column grid */}
+        <div className="bt-grid">
+          {/* Left green-bordered shell pane */}
+          <section className="bt-left-pane">
+            <pre className="bt-ascii-banner" aria-label="BAAKAA">{ASCII_BANNER}</pre>
 
-        {/* ── RIGHT PANE (40%) ─────────────────────────────────────────────── */}
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-
-          {/* Right pane top: CLI shell */}
-          <div style={{ height: '62%', flexShrink: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden', borderBottom: '1px solid #0a1e18' }}>
-            <PaneBar
-              title={isRoot ? '[ root@security-core — PRIVILEGED SHELL ]' : '[ baakaa@security-core — INTERACTIVE SHELL ]'}
-              right="[ pane:R ]"
-              accent={isRoot ? '#ff4444' : '#22d3ee'}
-            />
-
-            {/* sudo su unlock hint */}
-            <div style={{
-              flexShrink: 0, borderBottom: '1px solid #0a1e18',
-              padding: '0.375rem 0.75rem 0.3rem',
-              background: '#000', fontSize: '0.6rem',
-            }}>
-              <div style={{ color: '#0e2a22' }}>$ system --scan</div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', marginTop: '0.15rem' }}>
-                <span style={{ color: '#ff2222', animation: 'blink 0.85s step-end infinite' }}>●</span>
-                <span style={{ color: '#cc0000', fontWeight: 700, letterSpacing: '0.04em' }}>
-                  ROOT ACCESS AVAILABLE
-                </span>
+            <div className="bt-history">
+              {history.map((entry) => (
+                <div key={entry.id} className="bt-block">
+                  <div className="bt-cmd-line">
+                    <span className="bt-green">baakaa@portfolio:~$</span>{' '}
+                    <span className="bt-cmd-text">{entry.cmd}</span>
+                  </div>
+                  {entry.lines.map((ln, idx) => {
+                    const isObj = typeof ln === 'object'
+                    const text = isObj ? ln.text : ln
+                    const cls = isObj && ln.ok ? 'bt-out ok' : isObj && ln.err ? 'bt-out err' : 'bt-out'
+                    return (
+                      <div key={idx} className={cls}>{text}</div>
+                    )
+                  })}
+                </div>
+              ))}
+              <div className="bt-live-prompt">
+                <span className="bt-green">baakaa@portfolio:~$</span>
+                <span className="bt-cursor" aria-hidden="true" />
               </div>
-              <div style={{ marginTop: '0.2rem', display: 'flex', alignItems: 'center', gap: '0.25rem', fontSize: '0.9rem', fontWeight: 700, letterSpacing: '0.1em' }}>
-                <span style={{ color: '#330000' }}>$</span>
-                <span style={{ color: isRoot ? '#00ff41' : '#ff0000', textShadow: isRoot ? '0 0 12px rgba(0,255,65,0.5)' : '0 0 14px rgba(255,0,0,0.6)' }}>
-                  {isRoot ? 'sudo su' : (
-                    <>
-                      <span style={{ color: '#00ff41' }}>{typedBuf}</span>
-                      <span style={{ color: '#440000' }}>{TARGET.slice(typedBuf.length)}</span>
-                    </>
-                  )}
-                </span>
-                {!isRoot && <span style={{ color: '#ff0000', animation: 'blink 0.9s step-end infinite' }}>█</span>}
-                {isRoot && <span style={{ color: '#00ff41', fontSize: '0.7rem' }}> ✓ ESCALATED</span>}
-              </div>
-              <div style={{ color: '#1a0000', fontSize: '0.55rem', marginTop: '0.15rem' }}>
-                Type anywhere · no click · just type.
-              </div>
+              <div ref={endRef} />
+            </div>
+          </section>
+
+          {/* Right neofetch pane */}
+          <aside className="bt-right-pane">
+            <div className="bt-logo">
+              <pre className="bt-logo-green">{ASCII_LOGO_TOP.join('\n')}</pre>
+              <pre className="bt-logo-amber">{ASCII_LOGO_BOT.join('\n')}</pre>
             </div>
 
-            {/* CLI */}
-            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-              <CLIMode
-                onSwitchView={() => setViewMode('stream')}
-                onExit={onExit}
-                isRoot={isRoot}
-                onRootEscalation={() => setIsRoot(true)}
-                playClick={playClick}
-              />
+            <div className="bt-neofetch">
+              <div className="bt-green bt-nf-head">baakaa@itahari</div>
+              <div className="bt-muted">--------------</div>
+              <dl className="bt-kv">
+                <dt>OS:</dt><dd>Linux (Arch / Fedora) x86_64</dd>
+                <dt>Role:</dt><dd>MERN Stack Dev &amp; Ethical Hacker</dd>
+                <dt>Location:</dt><dd>Itahari, NP</dd>
+                <dt>College:</dt><dd>Itahari International College</dd>
+                <dt>Status:</dt><dd>200 OK — Online</dd>
+                <dt>Labs:</dt><dd>Pentesting &amp; Network Auditing</dd>
+                <dt>GitHub:</dt><dd>github.com/Baakaa333</dd>
+                <dt>Contact:</dt><dd>{PROFILE.meta.email}</dd>
+              </dl>
             </div>
-          </div>
 
-          {/* Right pane bottom: sidebar metrics */}
-          <div style={{ flex: 1, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
-            <PaneBar title="[ SYS METRICS — LIVE ]" right="[ pane:S ]" accent="#8b5cf6" />
-            <div style={{ flex: 1, overflow: 'hidden' }}>
-              <TerminalSidebar />
+            <div className="bt-metrics">
+              <div className="bt-muted bt-metrics-title">--- TARGET DEFENSE OVERVIEW ---</div>
+              {DEFENSE_BARS.map((b) => (
+                <div key={b.label} className="bt-bar-row">
+                  <span className="bt-bar-gfx">[{barText(b.pct)}]</span>
+                  <span className="bt-bar-label">{b.label}</span>
+                  <span className="bt-bar-pct">{b.pct}%</span>
+                </div>
+              ))}
             </div>
-          </div>
+          </aside>
         </div>
 
-        {/* ── RIGHT BORDER ─────────────────────────────────────────────────── */}
-        <div style={{ flexShrink: 0, color: '#0a1e18', fontSize: '0.6rem', display: 'flex', flexDirection: 'column', userSelect: 'none' }}>
-          {Array.from({ length: 200 }).map((_, i) => <div key={i} style={{ lineHeight: 1.3 }}>│</div>)}
-        </div>
+        {/* Bottom status bar */}
+        <footer className="bt-statusbar">
+          <span>STATUS: <strong className="bt-green">[ONLINE]</strong></span>
+          <span>IP: 127.0.0.1</span>
+          <span>PORT: 443</span>
+          <span>MERN + OFFENSIVE SECURITY</span>
+          <span>PING: 14ms</span>
+          <span>UTF-8</span>
+        </footer>
       </div>
 
-      {/* ══ PACKET CAPTURE SEPARATOR ══════════════════════════════════════════ */}
-      <HLine
-        label="[ PACKET CAPTURE — eth0 LIVE ]"
-        labelColor="#7c3aed"
-        color="#0a1e18"
-      />
-
-      {/* ══ PACKET CAPTURE PANE ═══════════════════════════════════════════════ */}
-      <div style={{ height: '30%', display: 'flex', overflow: 'hidden', flexShrink: 0 }}>
-        <div style={{ flexShrink: 0, color: '#0a1e18', fontSize: '0.6rem', display: 'flex', flexDirection: 'column', userSelect: 'none' }}>
-          {Array.from({ length: 200 }).map((_, i) => <div key={i} style={{ lineHeight: 1.3 }}>│</div>)}
-        </div>
-        <div style={{ flex: 1, overflow: 'hidden', position: 'relative' }}>
-          <PacketCapture />
-        </div>
-        <div style={{ flexShrink: 0, color: '#0a1e18', fontSize: '0.6rem', display: 'flex', flexDirection: 'column', userSelect: 'none' }}>
-          {Array.from({ length: 200 }).map((_, i) => <div key={i} style={{ lineHeight: 1.3 }}>│</div>)}
-        </div>
-      </div>
-
-      {/* ══ OUTER BOTTOM BORDER ═══════════════════════════════════════════════ */}
-      <div style={{
-        flexShrink: 0, color: '#0a1e18', fontSize: '0.6rem',
-        lineHeight: 1, whiteSpace: 'pre', display: 'flex', alignItems: 'center',
-        fontFamily: "'JetBrains Mono',monospace",
-      }}>
-        <span>└</span>
-        <span>{'─'.repeat(8)}</span>
-        <span style={{ color: '#1a5040', padding: '0 0.25rem' }}>
-          [ baakaa | prajwalch75@gmail.com | github.com/Baakaa333 ]
-        </span>
-        <span style={{ flex: 1 }}>{'─'.repeat(20)}</span>
-        <span style={{ color: '#1a5040', padding: '0 0.25rem' }}>[ PID:2026 | TTY:pts/0 ]</span>
-        <span>┘</span>
-      </div>
+      <style>{`
+        .bt-backdrop {
+          min-height: 100vh;
+          width: 100%;
+          background: #0b1013;
+          color: #d8e1e6;
+          font-family: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, Consolas, monospace;
+          padding: 1.25rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-sizing: border-box;
+        }
+        .bt-window {
+          width: 100%;
+          max-width: 1180px;
+          background: #13181c;
+          border: 1px solid #2b343b;
+          border-radius: 12px;
+          overflow: hidden;
+          box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+          display: flex;
+          flex-direction: column;
+        }
+        .bt-titlebar {
+          display: grid;
+          grid-template-columns: 1fr auto 1fr;
+          align-items: center;
+          padding: 0.65rem 1rem;
+          background: #192026;
+          border-bottom: 1px solid #263038;
+        }
+        .bt-dots { display: flex; gap: 0.45rem; align-items: center; }
+        .bt-dot {
+          width: 12px; height: 12px; border-radius: 50%; border: none; padding: 0;
+          display: inline-block;
+        }
+        .bt-dot.red { background: #ff5f56; cursor: pointer; }
+        .bt-dot.amber { background: #ffbd2e; }
+        .bt-dot.green { background: #27c93f; }
+        .bt-title { font-size: 0.78rem; color: #9fb0ba; text-align: center; }
+        .bt-exit {
+          justify-self: end;
+          background: none;
+          border: 1px solid #2b343b;
+          border-radius: 4px;
+          color: #8c9ca6;
+          font: inherit;
+          font-size: 0.72rem;
+          padding: 0.18rem 0.55rem;
+          cursor: pointer;
+        }
+        .bt-exit:hover { color: #ff6b6b; border-color: #ff6b6b; }
+        .bt-top-prompt {
+          display: flex;
+          align-items: center;
+          gap: 0.15rem;
+          margin: 0.85rem 1rem 0;
+          padding: 0.6rem 0.85rem;
+          background: #0f1417;
+          border: 1px solid #2b343b;
+          border-radius: 8px;
+          font-size: 0.8rem;
+          flex-wrap: nowrap;
+          overflow: hidden;
+        }
+        .bt-input {
+          flex: 1;
+          min-width: 120px;
+          background: transparent;
+          border: none;
+          color: #e6eef2;
+          font: inherit;
+          font-size: 0.8rem;
+          margin-left: 0.5rem;
+          outline: none;
+        }
+        .bt-input::placeholder { color: #54646e; }
+        .bt-grid {
+          display: grid;
+          grid-template-columns: minmax(0, 1.85fr) minmax(280px, 1fr);
+          gap: 0.9rem;
+          padding: 0.9rem 1rem;
+        }
+        .bt-left-pane {
+          background: #0f1417;
+          border: 1px solid #47c97e;
+          border-radius: 10px;
+          padding: 1.15rem 1.25rem;
+          min-width: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+        }
+        .bt-ascii-banner {
+          margin: 0;
+          color: #47c97e;
+          font-size: clamp(0.42rem, 1.08vw, 0.8rem);
+          line-height: 1.15;
+          overflow-x: auto;
+          font-family: inherit;
+        }
+        .bt-history {
+          display: flex;
+          flex-direction: column;
+          gap: 0.85rem;
+          font-size: 0.78rem;
+          line-height: 1.55;
+        }
+        .bt-block { display: flex; flex-direction: column; gap: 0.1rem; }
+        .bt-cmd-text { color: #edf4f7; }
+        .bt-out { color: #c5d1d8; white-space: pre-wrap; word-break: break-word; }
+        .bt-out.ok { color: #5ee696; }
+        .bt-out.err { color: #ff6b6b; }
+        .bt-live-prompt { display: flex; align-items: center; gap: 0.45rem; }
+        .bt-cursor {
+          display: inline-block;
+          width: 8px;
+          height: 1.05em;
+          background: #47c97e;
+          animation: btBlink 1s steps(1) infinite;
+        }
+        @keyframes btBlink { 50% { opacity: 0; } }
+        .bt-right-pane {
+          background: #0f1417;
+          border: 1px solid #2b343b;
+          border-radius: 10px;
+          padding: 1.15rem 1.2rem;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          gap: 1.25rem;
+          min-width: 0;
+        }
+        .bt-logo { text-align: center; line-height: 1.18; font-size: 0.74rem; }
+        .bt-logo pre { margin: 0; font-family: inherit; }
+        .bt-logo-green { color: #47c97e; }
+        .bt-logo-amber { color: #e2a03f; }
+        .bt-neofetch { font-size: 0.76rem; line-height: 1.55; }
+        .bt-nf-head { font-weight: 600; }
+        .bt-kv {
+          margin: 0.35rem 0 0;
+          display: grid;
+          grid-template-columns: 78px 1fr;
+          gap: 0.16rem 0.5rem;
+        }
+        .bt-kv dt { color: #8fa1ac; }
+        .bt-kv dd { margin: 0; color: #dbe4e9; word-break: break-word; }
+        .bt-metrics { font-size: 0.74rem; display: flex; flex-direction: column; gap: 0.35rem; }
+        .bt-metrics-title { margin-bottom: 0.15rem; letter-spacing: 0.03em; }
+        .bt-bar-row {
+          display: grid;
+          grid-template-columns: auto 1fr auto;
+          gap: 0.55rem;
+          align-items: center;
+        }
+        .bt-bar-gfx { color: #47c97e; letter-spacing: -0.04em; }
+        .bt-bar-label { color: #dbe4e9; }
+        .bt-bar-pct { color: #9fb0ba; font-variant-numeric: tabular-nums; }
+        .bt-statusbar {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.4rem 1.1rem;
+          padding: 0.55rem 1rem;
+          background: #101518;
+          border-top: 1px solid #263038;
+          font-size: 0.72rem;
+          color: #8496a1;
+        }
+        .bt-statusbar span:not(:last-child)::after {
+          content: '|';
+          margin-left: 1.1rem;
+          color: #2f3b43;
+        }
+        .bt-green { color: #47c97e; }
+        .bt-blue { color: #67b0e8; }
+        .bt-muted { color: #7c8d98; }
+        @media (max-width: 860px) {
+          .bt-grid { grid-template-columns: 1fr; }
+          .bt-statusbar span:not(:last-child)::after { display: none; }
+        }
+      `}</style>
     </div>
   )
 }
